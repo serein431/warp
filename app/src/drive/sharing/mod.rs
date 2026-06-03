@@ -1,6 +1,7 @@
 use std::borrow::Cow;
 
 use chrono::{DateTime, Local};
+use rust_i18n::t;
 use session_sharing_protocol::common::SessionId;
 use warp_core::channel::ChannelState;
 use warp_core::ui::appearance::Appearance;
@@ -110,7 +111,7 @@ impl SubjectExt for Subject {
             Subject::User(kind) => kind.name(app),
             Subject::PendingUser { email } => email.clone().map(Cow::from),
             Subject::Team(kind) => kind.display_name(app).map(Cow::from),
-            Subject::AnyoneWithLink(_) => Some(Cow::from("Anyone with the link")),
+            Subject::AnyoneWithLink(_) => Some(Cow::from(t!("drive.anyone_with_link").to_string())),
         }
     }
 

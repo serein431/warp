@@ -4,6 +4,7 @@ use std::sync::Arc;
 
 use itertools::Itertools;
 use pathfinder_geometry::vector::vec2f;
+use rust_i18n::t;
 use string_offset::CharOffset;
 use warp_core::ui::theme::Fill;
 use warp_editor::editor::NavigationKey;
@@ -83,20 +84,15 @@ const DIALOG_WIDTH: f32 = 460.;
 const AI_ASSIST_BUTTON_SIZE: f32 = 96.;
 const SCROLLBAR_WIDTH: ScrollbarWidth = ScrollbarWidth::Auto;
 
-const TITLE_PLACEHOLDER_TEXT: &str = "Untitled workflow";
-const DESCRIPTION_PLACEHOLDER_TEXT: &str = "Add a description";
 const COMMAND_EDITOR_PLACEHOLDER_TEXT: &str =
     "echo \"Hello {{your_name}}\" # insert arguments with curly braces\n# enter a single-line command or an entire shell script";
-const ARGUMENT_BUTTON_TEXT: &str = "New argument";
-const ARGUMENT_DESCRIPTION_PLACEHOLDER_TEXT: &str = "Description";
-const ARGUMENT_DEFAULT_VALUE_PLACEHOLDER_TEXT: &str = "Default value (optional)";
-const SAVE_BUTTON_TEXT: &str = "Save workflow";
-const AI_ASSIST_BUTTON_TEXT: &str = "Autofill";
-const AI_ASSIST_LOADING_TEXT: &str = "Loading";
+fn ai_assist_button_text() -> String {
+    t!("drive.autofill").to_string()
+}
+fn ai_assist_loading_text() -> String {
+    t!("drive.loading").to_string()
+}
 const DEFAULT_ARGUMENT_PREFIX: &str = "argument";
-const UNSAVED_CHANGES_TEXT: &str = "You have unsaved changes.";
-const KEEP_EDITING_TEXT: &str = "Keep editing";
-const DISCARD_CHANGES_TEXT: &str = "Discard changes";
 
 #[derive(Default)]
 struct MouseStateHandles {
@@ -213,11 +209,12 @@ impl WorkflowModal {
         let header_font_size = appearance.header_font_size();
         let ui_font_family = appearance.ui_font_family();
 
+        let title_placeholder = t!("drive.untitled_workflow").to_string();
         let title_editor: ViewHandle<EditorView> = Self::create_editor_handle(
             ctx,
             Some(header_font_size),
             Some(ui_font_family),
-            Some(TITLE_PLACEHOLDER_TEXT),
+            Some(&title_placeholder),
             false, /* vim_keybindings */
             true,  /* single_line */
         );
@@ -226,11 +223,12 @@ impl WorkflowModal {
             me.handle_title_editor_event(event, ctx);
         });
 
+        let desc_placeholder = t!("drive.add_description").to_string();
         let description_editor = Self::create_editor_handle(
             ctx,
             Some(DESCRIPTION_FONT_SIZE),
             Some(ui_font_family),
-            Some(DESCRIPTION_PLACEHOLDER_TEXT),
+            Some(&desc_placeholder),
             false, /* vim_keybindings */
             false, /* single_line */
         );
@@ -675,7 +673,7 @@ impl WorkflowModal {
 
         // Add "Copy workflow text" to menu
         menu_items.push(
-            MenuItemFields::new("Copy workflow text")
+            MenuItemFields::new(t!("drive.copy_workflow").to_string())
                 .with_on_select_action(WorkflowModalAction::CopyObjectToClipboard)
                 .with_icon(Icon::CopyMenuItem)
                 .into_item(),
@@ -684,7 +682,7 @@ impl WorkflowModal {
         // Add "Trash" to menu
         if self.is_online(app) {
             menu_items.push(
-                MenuItemFields::new("Trash")
+                MenuItemFields::new(t!("drive.trash").to_string())
                     .with_on_select_action(WorkflowModalAction::TrashObject)
                     .with_icon(Icon::Trash)
                     .into_item(),
@@ -1192,11 +1190,12 @@ impl WorkflowModal {
                         if index == self.arguments_rows.len()
                             || !argument.name.eq(&self.arguments_rows[index].name)
                         {
+                            let arg_desc_placeholder = t!("drive.description").to_string();
                             let description_editor = Self::create_editor_handle(
                                 ctx,
                                 Some(ARGUMENT_EDITOR_FONT_SIZE),
                                 Some(ui_font_family),
-                                Some(ARGUMENT_DESCRIPTION_PLACEHOLDER_TEXT),
+                                Some(&arg_desc_placeholder),
                                 false, /* vim_keybindings */
                                 false,
                             );
@@ -1208,11 +1207,12 @@ impl WorkflowModal {
                                 },
                             );
 
+                            let arg_default_placeholder = t!("drive.default_value").to_string();
                             let default_value_editor = Self::create_editor_handle(
                                 ctx,
                                 Some(ARGUMENT_EDITOR_FONT_SIZE),
                                 Some(ui_font_family),
-                                Some(ARGUMENT_DEFAULT_VALUE_PLACEHOLDER_TEXT),
+                                Some(&arg_default_placeholder),
                                 false, /* vim_keybindings */
                                 false,
                             );
@@ -1639,7 +1639,7 @@ impl WorkflowModal {
                 padding: Some(Coords::uniform(BUTTON_PADDING)),
                 ..Default::default()
             })
-            .with_text_label(ARGUMENT_BUTTON_TEXT.into());
+            .with_text_label(t!("drive.new_argument").to_string());
 
         if self.is_new_argument_button_disabled() {
             new_argument_button = new_argument_button.disabled();
@@ -1655,7 +1655,7 @@ impl WorkflowModal {
                 Some(primary_hovered_and_clicked_styles),
                 Some(primary_disabled_styles),
             )
-            .with_text_label(SAVE_BUTTON_TEXT.into());
+            .with_text_label(t!("drive.save_workflow").to_string());
 
         if self.is_save_workflow_button_disabled() {
             save_button = save_button.disabled();
@@ -1685,15 +1685,15 @@ impl WorkflowModal {
             .with_main_axis_alignment(MainAxisAlignment::SpaceBetween);
 
         let label_and_icon = match self.ai_metadata_assist_state {
-            AiAssistState::PreRequest => Some((AI_ASSIST_BUTTON_TEXT, Icon::AiAssistant)),
-            AiAssistState::RequestInFlight => Some((AI_ASSIST_LOADING_TEXT, Icon::Refresh)),
+            AiAssistState::PreRequest => Some((ai_assist_button_text(), Icon::AiAssistant)),
+            AiAssistState::RequestInFlight => Some((ai_assist_loading_text(), Icon::Refresh)),
             AiAssistState::Generated => None,
         };
 
         if let Some((label, icon)) = label_and_icon {
             let text_and_icon = TextAndIcon::new(
                 TextAndIconAlignment::TextFirst,
-                label.to_string(),
+                label,
                 icon.to_warpui_icon(appearance.theme().active_ui_text_color()),
                 MainAxisSize::Min,
                 MainAxisAlignment::Center,
@@ -1724,7 +1724,7 @@ impl WorkflowModal {
                 .finish();
 
             let button_with_tool_tip = appearance.ui_builder().tool_tip_on_element(
-                "Generate a title, descriptions, or parameters with Warp AI".to_string(),
+                t!("drive.ai_assist_tooltip").to_string(),
                 self.button_mouse_states.ai_assist_tool_tip.clone(),
                 rendered_button,
                 ParentAnchor::BottomMiddle,
@@ -1767,7 +1767,7 @@ impl WorkflowModal {
                 padding: Some(Coords::uniform(BUTTON_PADDING)),
                 ..Default::default()
             })
-            .with_text_label(KEEP_EDITING_TEXT.into())
+            .with_text_label(t!("drive.keep_editing").to_string())
             .build()
             .with_cursor(Cursor::PointingHand)
             .on_click(move |ctx, _, _| {
@@ -1787,7 +1787,7 @@ impl WorkflowModal {
                 padding: Some(Coords::uniform(BUTTON_PADDING)),
                 ..Default::default()
             })
-            .with_text_label(DISCARD_CHANGES_TEXT.into())
+            .with_text_label(t!("drive.discard_changes").to_string())
             .build()
             .with_cursor(Cursor::PointingHand)
             .on_click(move |ctx, _, _| ctx.dispatch_typed_action(WorkflowModalAction::ForceClose))
@@ -1795,7 +1795,7 @@ impl WorkflowModal {
 
         Container::new(
             Dialog::new(
-                UNSAVED_CHANGES_TEXT.to_string(),
+                t!("drive.unsaved_changes").to_string(),
                 None,
                 dialog_styles(appearance),
             )

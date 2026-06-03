@@ -1,4 +1,5 @@
 use itertools::Itertools;
+use rust_i18n::t;
 use warp_core::context_flag::ContextFlag;
 use warpui::elements::{Clipped, Container, Flex, MouseStateHandle, ParentElement};
 use warpui::fonts::Weight;
@@ -61,7 +62,7 @@ impl WarpDriveItem for WarpDriveEnvVarCollection {
         let title_to_render = if let Some(title) = title_text {
             title
         } else {
-            "Untitled".to_string()
+            t!("drive.untitled").to_string()
         };
         let title = appearance
             .ui_builder()

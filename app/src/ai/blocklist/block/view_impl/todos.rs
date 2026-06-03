@@ -1,5 +1,6 @@
 //! Rendering logic for todo list components in AI blocks.
 
+use rust_i18n::t;
 use warpui::elements::{
     Border, ConstrainedBox, Container, CornerRadius, CrossAxisAlignment, Empty, Flex, Highlight,
     ParentElement, Radius, Shrinkable, Text,
@@ -36,7 +37,8 @@ pub(super) fn render_todos(
 
     // Add collapsible header.
     let id = id.clone();
-    let mut header_config = HeaderConfig::new("Tasks", app)
+    let tasks_label = t!("ai_agent.tasks");
+    let mut header_config = HeaderConfig::new(tasks_label, app)
         .with_interaction_mode(InteractionMode::ManuallyExpandable(
             ExpandedConfig::new(state.is_expanded, state.header_toggle_mouse_state.clone())
                 .with_toggle_callback(move |ctx| {
@@ -60,7 +62,7 @@ pub(super) fn render_todos(
     let is_list_outdated = has_cancelled_todo
         || todos.len() != conversation.active_todo_list().map_or(0, |list| list.len());
     if is_list_outdated {
-        header_config = header_config.with_badge("Outdated".to_string());
+        header_config = header_config.with_badge(t!("ai_agent.outdated").to_string());
     }
 
     let header_element = header_config.render(app);

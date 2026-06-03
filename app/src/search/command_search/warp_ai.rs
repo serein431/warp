@@ -4,6 +4,7 @@ use std::sync::Arc;
 use async_trait::async_trait;
 use itertools::Itertools;
 use ordered_float::OrderedFloat;
+use rust_i18n::t;
 use serde_json::json;
 use warp_core::ui::builder;
 use warpui::elements::{ConstrainedBox, Container, Text};
@@ -29,8 +30,13 @@ use crate::ui_components::icons::Icon as UIIcon;
 use crate::util::color::{ContrastingColor, MinimumAllowedContrast};
 use crate::workflows::{AIWorkflowOrigin, WorkflowSource, WorkflowType};
 
-const OPEN_WARP_AI_ITEM_BODY_TEXT: &str = "Ask Warp AI for command suggestions";
-const TRANSLATE_WITH_WARP_AI_ITEM_BODY_TEXT: &str = "Translate into shell command using Warp AI";
+fn open_warp_ai_item_body_text() -> String {
+    t!("search.ask_warp_ai").to_string()
+}
+
+fn translate_with_warp_ai_item_body_text() -> String {
+    t!("search.translate_command").to_string()
+}
 
 #[derive(Clone, Debug)]
 pub enum WarpAISearchItem {
@@ -42,10 +48,10 @@ pub enum WarpAISearchItem {
 }
 
 impl WarpAISearchItem {
-    fn item_body_text(&self) -> &'static str {
+    fn item_body_text(&self) -> String {
         match self {
-            WarpAISearchItem::Translate => TRANSLATE_WITH_WARP_AI_ITEM_BODY_TEXT,
-            WarpAISearchItem::Open => OPEN_WARP_AI_ITEM_BODY_TEXT,
+            WarpAISearchItem::Translate => translate_with_warp_ai_item_body_text(),
+            WarpAISearchItem::Open => open_warp_ai_item_body_text(),
         }
     }
 }
@@ -98,8 +104,9 @@ impl SearchItem for WarpAISearchItem {
         app: &AppContext,
     ) -> Box<dyn Element> {
         let appearance = Appearance::as_ref(app);
+        let body_text = self.item_body_text();
         Text::new_inline(
-            self.item_body_text(),
+            body_text,
             appearance.monospace_font_family(),
             appearance.monospace_font_size(),
         )
@@ -133,7 +140,8 @@ impl SearchItem for WarpAISearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Warp AI: {}", self.item_body_text())
+        let body_text = self.item_body_text();
+        format!("Warp AI: {body_text}")
     }
 }
 
@@ -235,12 +243,11 @@ impl AsyncDataSource for WarpAIDataSource {
 impl DataSourceRunError for GenerateCommandsFromNaturalLanguageError {
     fn user_facing_error(&self) -> String {
         match self {
-            Self::BadPrompt => "No results found. Please try again with a more specific query.",
-            Self::AiProviderError => "Something went wrong. Please try again.",
-            Self::RateLimited => "Looks like you're out of AI credits. Please try again later.",
-            Self::Other => "Something went wrong. Please try again.",
+            Self::BadPrompt => t!("search.error_no_results").to_string(),
+            Self::AiProviderError => t!("search.error_something_wrong").to_string(),
+            Self::RateLimited => t!("search.error_rate_limited").to_string(),
+            Self::Other => t!("search.error_something_wrong").to_string(),
         }
-        .to_string()
     }
 
     fn telemetry_payload(&self) -> serde_json::Value {

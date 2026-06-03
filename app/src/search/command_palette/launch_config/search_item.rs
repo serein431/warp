@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use fuzzy_match::FuzzyMatchResult;
 use ordered_float::OrderedFloat;
+use rust_i18n::t;
 use warpui::{AppContext, Element, SingletonEntity};
 
 use crate::appearance::Appearance;
@@ -71,10 +72,10 @@ impl crate::search::item::SearchItem for SearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Selected {}.", self.launch_config.name)
+        t!("search.selected_item", name = self.launch_config.name).to_string()
     }
 
     fn accessibility_help_message(&self) -> Option<String> {
-        Some("Press enter to use this launch configuration.".into())
+        Some(t!("search.launch_config_help").to_string())
     }
 }

@@ -1,4 +1,5 @@
 use ordered_float::OrderedFloat;
+use rust_i18n::t;
 use warpui::elements::{ConstrainedBox, Container, Flex, ParentElement, Text};
 use warpui::fonts::{Properties, Weight};
 use warpui::{AppContext, Element, SingletonEntity};
@@ -99,13 +100,10 @@ impl SearchItemTrait for SearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Selected tab: {}.", self.tab.title)
+        t!("search.selected_tab", name = self.tab.title).to_string()
     }
 
     fn accessibility_help_message(&self) -> Option<String> {
-        Some(format!(
-            "Press enter to navigate to tab: {}.",
-            self.tab.title
-        ))
+        Some(t!("search.navigate_to_tab", name = self.tab.title).to_string())
     }
 }

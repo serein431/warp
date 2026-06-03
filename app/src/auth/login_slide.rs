@@ -4,6 +4,7 @@ use onboarding::slides::{layout, slide_content};
 use onboarding::{OnboardingIntention, AI_FEATURES, WARP_DRIVE_FEATURES};
 use pathfinder_color::ColorU;
 use pathfinder_geometry::vector::vec2f;
+use rust_i18n::t;
 use ui_components::{button, Component as _, Options as _};
 use warp_core::features::FeatureFlag;
 use warp_core::ui::theme::color::internal_colors;
@@ -292,7 +293,7 @@ impl LoginSlideView {
                 },
                 ctx,
             );
-            editor.set_placeholder_text("Auth Token", ctx);
+            editor.set_placeholder_text(t!("auth.auth_token_placeholder").to_string(), ctx);
             editor
         });
 
@@ -461,11 +462,11 @@ impl LoginSlideView {
     /// Disclaimer prefix shown before the "Privacy Settings" link. AI is
     /// dropped from the wording on paths that don't enable AI (e.g.
     /// Terminal+Drive), since there are no AI features to opt out of there.
-    fn privacy_disclaimer_prefix(&self) -> &'static str {
+    fn privacy_disclaimer_prefix(&self) -> String {
         if self.ai_enabled {
-            "If you'd like to opt out of analytics and AI features, you can adjust your "
+            t!("auth.privacy_opt_out_ai_prefix").to_string()
         } else {
-            "If you'd like to opt out of analytics, you can adjust your "
+            t!("auth.privacy_opt_out_prefix").to_string()
         }
     }
 
@@ -476,9 +477,9 @@ impl LoginSlideView {
 
         let is_terminal = matches!(self.intention, OnboardingIntention::Terminal);
         let title_text = if is_terminal {
-            "Get started with Warp Drive"
+            t!("auth.get_started_drive").to_string()
         } else {
-            "Get started with AI"
+            t!("auth.get_started_ai").to_string()
         };
         let title = FormattedTextElement::from_str(title_text, appearance.ui_font_family(), 36.)
             .with_color(internal_colors::text_main(
@@ -490,9 +491,9 @@ impl LoginSlideView {
             .finish();
 
         let subtitle_text = if is_terminal {
-            "Connect your account to save and share notebooks, workflows, and more across devices."
+            t!("auth.drive_connect_subtitle").to_string()
         } else {
-            "Connect your account to enable AI-powered planning, coding, and automation."
+            t!("auth.ai_connect_subtitle").to_string()
         };
         let subtitle =
             FormattedTextElement::from_str(subtitle_text, appearance.ui_font_family(), 16.)
@@ -512,7 +513,7 @@ impl LoginSlideView {
         let tos_line = Flex::row()
             .with_child(
                 ui_builder
-                    .span("By continuing, you agree to Warp's ")
+                    .span(t!("auth.terms_agreement"))
                     .with_style(disclaimer_styles)
                     .build()
                     .finish(),
@@ -520,7 +521,7 @@ impl LoginSlideView {
             .with_child(
                 ui_builder
                     .link(
-                        "Terms of Service".into(),
+                        t!("auth.terms_of_service").to_string(),
                         Some(TOS_URL.into()),
                         None,
                         self.tos_mouse_state.clone(),
@@ -546,7 +547,7 @@ impl LoginSlideView {
             .with_child(
                 ui_builder
                     .link(
-                        "Privacy Settings".into(),
+                        t!("auth.privacy_settings").to_string(),
                         None,
                         Some(Box::new(|ctx| {
                             ctx.dispatch_typed_action(LoginSlideAction::ShowPrivacySettings);
@@ -587,7 +588,7 @@ impl LoginSlideView {
         let back_button = self.back_button.render(
             appearance,
             button::Params {
-                content: button::Content::Label("Back".into()),
+                content: button::Content::Label(t!("auth.back")),
                 theme: &button::themes::Naked,
                 options: button::Options {
                     on_click: Some(Box::new(|ctx, _app, _pos| {
@@ -600,9 +601,9 @@ impl LoginSlideView {
 
         let cmd_enter = Keystroke::parse("cmdorctrl-enter").unwrap_or_default();
         let skip_label = if matches!(self.intention, OnboardingIntention::Terminal) {
-            "Disable Warp Drive"
+            t!("auth.disable_drive").to_string()
         } else {
-            "Disable AI features"
+            t!("auth.disable_ai").to_string()
         };
         let skip_button = self.skip_button.render(
             appearance,
@@ -623,7 +624,7 @@ impl LoginSlideView {
         let login_button = self.login_button.render(
             appearance,
             button::Params {
-                content: button::Content::Label("Continue".into()),
+                content: button::Content::Label(t!("auth.continue_btn")),
                 theme: &button::themes::Primary,
                 options: button::Options {
                     keystroke: Some(enter),
@@ -668,25 +669,23 @@ impl LoginSlideView {
             ..Default::default()
         };
 
-        let title = FormattedTextElement::from_str(
-            "Sign in on your browser to continue",
-            appearance.ui_font_family(),
-            36.,
-        )
-        .with_color(internal_colors::text_main(
-            theme,
-            theme.background().into_solid(),
-        ))
-        .with_weight(Weight::Medium)
-        .with_alignment(TextAlignment::Left)
-        .finish();
+        let sign_in_title = t!("auth.sign_in_browser_continue").to_string();
+        let title =
+            FormattedTextElement::from_str(sign_in_title, appearance.ui_font_family(), 36.)
+                .with_color(internal_colors::text_main(
+                    theme,
+                    theme.background().into_solid(),
+                ))
+                .with_weight(Weight::Medium)
+                .with_alignment(TextAlignment::Left)
+                .finish();
 
         let hint = Flex::column()
             .with_child(
                 Flex::row()
                     .with_child(
                         ui_builder
-                            .span("If your browser hasn't launched, ")
+                            .span(t!("auth.browser_not_launched"))
                             .with_style(sub_text_styles)
                             .build()
                             .finish(),
@@ -694,7 +693,7 @@ impl LoginSlideView {
                     .with_child(
                         ui_builder
                             .link(
-                                "copy the URL".into(),
+                                t!("auth.copy_url").to_string(),
                                 None,
                                 Some(Box::new(|ctx| {
                                     ctx.dispatch_typed_action(LoginSlideAction::CopyLoginUrl);
@@ -707,7 +706,7 @@ impl LoginSlideView {
                     )
                     .with_child(
                         ui_builder
-                            .span(" and open")
+                            .span(t!("auth.and_open"))
                             .with_style(sub_text_styles)
                             .build()
                             .finish(),
@@ -716,7 +715,7 @@ impl LoginSlideView {
             )
             .with_child(
                 ui_builder
-                    .span("the page manually.")
+                    .span(t!("auth.the_page_manually"))
                     .with_style(sub_text_styles)
                     .build()
                     .finish(),
@@ -770,7 +769,7 @@ impl LoginSlideView {
                 .with_child(
                     ui_builder
                         .link(
-                            "Click here to paste your token from the browser".into(),
+                            t!("auth.paste_token_link").to_string(),
                             None,
                             Some(Box::new(|ctx| {
                                 ctx.dispatch_typed_action(LoginSlideAction::EnterToken);
@@ -799,7 +798,7 @@ impl LoginSlideView {
         let back_button = self.browser_back_button.render(
             appearance,
             button::Params {
-                content: button::Content::Label("Back".into()),
+                content: button::Content::Label(t!("auth.back")),
                 theme: &button::themes::Naked,
                 options: button::Options {
                     on_click: Some(Box::new(|ctx, _app, _pos| {
@@ -827,8 +826,9 @@ impl LoginSlideView {
     ) -> Vec<Box<dyn Element>> {
         let theme = appearance.theme();
 
+        let privacy_title = t!("auth.privacy_settings").to_string();
         let title =
-            FormattedTextElement::from_str("Privacy Settings", appearance.ui_font_family(), 36.)
+            FormattedTextElement::from_str(privacy_title, appearance.ui_font_family(), 36.)
                 .with_color(internal_colors::text_main(
                     theme,
                     theme.background().into_solid(),
@@ -859,7 +859,7 @@ impl LoginSlideView {
         let back_button = self.done_button.render(
             appearance,
             button::Params {
-                content: button::Content::Label("Back".into()),
+                content: button::Content::Label(t!("auth.back")),
                 theme: &button::themes::Naked,
                 options: button::Options {
                     on_click: Some(Box::new(|ctx, _app, _pos| {
@@ -897,9 +897,9 @@ impl LoginSlideView {
 
         let is_terminal = matches!(self.intention, OnboardingIntention::Terminal);
         let title_text = if is_terminal {
-            "Are you sure you want to disable Warp Drive?"
+            t!("auth.confirm_disable_drive").to_string()
         } else {
-            "Are you sure you want to disable AI features?"
+            t!("auth.confirm_disable_ai").to_string()
         };
         let title = FormattedTextElement::from_str(title_text, appearance.ui_font_family(), 16.)
             .with_color(internal_colors::text_main(theme, dialog_surface_solid))
@@ -933,9 +933,9 @@ impl LoginSlideView {
             .finish();
 
         let body_text_str = if is_terminal {
-            "Warp Drive lets you save workflows and knowledge across devices and share them with your team. By continuing, you won't have access to the following features:"
+            t!("auth.disable_drive_body").to_string()
         } else {
-            "Warp is better with AI. By continuing, you won't have access to any of the following features:"
+            t!("auth.disable_ai_body").to_string()
         };
         let body_text =
             FormattedTextElement::from_str(body_text_str, appearance.ui_font_family(), 14.)
@@ -988,9 +988,9 @@ impl LoginSlideView {
             .finish();
 
         let cancel_label = if is_terminal {
-            "Enable Warp Drive"
+            t!("auth.enable_drive").to_string()
         } else {
-            "Enable AI features"
+            t!("auth.enable_ai").to_string()
         };
         let login_button = self.dialog_login_button.render(
             appearance,
@@ -1010,7 +1010,7 @@ impl LoginSlideView {
         let skip_confirm_button = self.dialog_skip_button.render(
             appearance,
             button::Params {
-                content: button::Content::Label("Skip for now".into()),
+                content: button::Content::Label(t!("auth.skip_for_now")),
                 theme: &button::themes::Primary,
                 options: button::Options {
                     keystroke: Some(dialog_enter),

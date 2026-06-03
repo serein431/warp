@@ -3,6 +3,7 @@ pub mod commands;
 
 use bitflags::bitflags;
 pub use commands::SlashCommandId;
+use rust_i18n::t;
 
 bitflags! {
     /// Specifies the requirements for a slash command to be available.
@@ -98,6 +99,63 @@ pub struct StaticCommand {
 }
 
 impl StaticCommand {
+    /// Returns the localized description of the command, falling back to the
+    /// English `description` field if no translation is found.
+    pub fn localized_description(&self) -> String {
+        let key = match self.name {
+            "/agent" => "commands.new_conversation",
+            "/cloud-agent" => "commands.new_cloud_conversation",
+            "/add-mcp" => "commands.add_mcp",
+            "/pr-comments" => "commands.pull_pr_comments",
+            "/create-environment" => "commands.create_environment",
+            "/docker-sandbox" => "commands.create_docker_sandbox",
+            "/create-new-project" => "commands.create_new_project",
+            "/open-skill" => "commands.open_skill",
+            "/skills" => "commands.invoke_skill",
+            "/add-prompt" => "commands.add_prompt",
+            "/add-rule" => "commands.add_rule",
+            "/open-file" => "commands.open_file",
+            "/rename-tab" => "commands.rename_tab",
+            "/set-tab-color" => "commands.set_tab_color",
+            "/fork" => "commands.fork_conversation",
+            "/handoff" => "commands.handoff",
+            "/open-code-review" => "commands.open_code_review",
+            "/index" => "commands.index",
+            "/init" => "commands.init",
+            "/open-project-rules" => "commands.open_project_rules",
+            "/open-mcp-servers" => "commands.open_mcp_servers",
+            "/open-settings-file" => "commands.open_settings_file",
+            "/changelog" => "commands.changelog",
+            "/feedback" => "commands.send_feedback",
+            "/open-repo" => "commands.switch_repo",
+            "/open-rules" => "commands.open_rules",
+            "/new" => "commands.new_alias",
+            "/model" => "commands.switch_model",
+            "/host" => "commands.switch_host",
+            "/harness" => "commands.switch_harness",
+            "/environment" => "commands.switch_environment",
+            "/profile" => "commands.switch_profile",
+            "/plan" => "commands.plan",
+            "/orchestrate" => "commands.orchestrate",
+            "/compact" => "commands.compact",
+            "/compact-and" => "commands.compact_and",
+            "/queue" => "commands.queue",
+            "/fork-and-compact" => "commands.fork_and_compact",
+            "/fork-from" => "commands.fork_from",
+            "/continue-locally" => "commands.continue_locally",
+            "/usage" => "commands.usage",
+            "/remote-control" => "commands.remote_control",
+            "/cost" => "commands.cost",
+            "/conversations" => "commands.conversations",
+            "/prompts" => "commands.prompts",
+            "/rewind" => "commands.rewind",
+            "/export-to-clipboard" => "commands.export_clipboard",
+            "/export-to-file" => "commands.export_file",
+            _ => return self.description.to_string(),
+        };
+        t!(key).to_string()
+    }
+
     pub fn matches_filter(&self, filter_text: &str) -> bool {
         if filter_text.is_empty() {
             return true;

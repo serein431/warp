@@ -1,0 +1,914 @@
+settings:
+  title: Settings
+  click_to_learn_more: Click to learn more in docs
+  not_synced_tooltip: This setting is not synced to your other devices
+  reset_to_default: Reset to default
+  sections:
+    account: Account
+    billing_and_usage: Billing and usage
+    appearance: Appearance
+    features: Features
+    keybindings: Keyboard shortcuts
+    privacy: Privacy
+    referrals: Referrals
+    shared_blocks: Shared blocks
+    teams: Teams
+    warp_drive: Warp Drive
+    warpify: Warpify
+    about: About
+    mcp_servers: MCP Servers
+    warp_agent: Warp Agent
+    agent_profiles: Profiles
+    agent_mcp_servers: MCP servers
+    knowledge: Knowledge
+    third_party_cli_agents: Third party CLI agents
+    code_indexing: Indexing and projects
+    editor_and_code_review: Editor and Code Review
+    cloud_environments: Environments
+    oz_cloud_api_keys: Oz Cloud API Keys
+  umbrellas:
+    agents: Agents
+    code: Code
+    cloud_platform: Cloud platform
+  account:
+    title: Account
+    sign_up: Sign up
+    free: Free
+    compare_plans: Compare plans
+    contact_support: Contact support
+    manage_billing: Manage billing
+    upgrade_to_turbo: Upgrade to Turbo plan
+    upgrade_to_lightspeed: Upgrade to Lightspeed plan
+    settings_sync: Settings sync
+    referral_cta: Earn rewards by sharing Warp with friends & colleagues
+    refer_a_friend: Refer a friend
+    log_out: Log out
+    version: Version
+    up_to_date: Up to date
+    check_for_updates: Check for updates
+    checking_for_update: checking for update...
+    downloading_update: downloading update...
+    update_available: Update available
+    relaunch_warp: Relaunch Warp
+    updating: Updating...
+    installed_update: Installed update
+    unable_to_install: A new version of Warp is available but can't be installed
+    update_warp_manually: Update Warp manually
+    unable_to_launch: A new version of Warp is installed but can't be launched.
+    not_yet_loaded: Not yet loaded
+    refreshing: Refreshing…
+    using_injected_token: Using injected token (WARP_IAP_TOKEN)
+    staging_iap_credentials: Staging IAP credentials
+    refresh: Refresh
+  about:
+    copyright: Copyright 2026 Warp
+  appearance:
+    themes: Themes
+    icon: Icon
+    window: Window
+    input: Input
+    panes: Panes
+    blocks: Blocks
+    text: Text
+    cursor: Cursor
+    tabs: Tabs
+    fullscreen_apps: Full-screen Apps
+    pin_bottom_warp: Pin to the bottom (Warp mode)
+    pin_top_reverse: Pin to the top (Reverse mode)
+    start_top_classic: Start at the top (Classic mode)
+    icon_aurora: Aurora
+    icon_default: Default
+    icon_classic_1: Classic 1
+    icon_classic_2: Classic 2
+    icon_classic_3: Classic 3
+    icon_classic_4: Classic 4
+    icon_classic_5: Classic 5
+    icon_classic_6: Classic 6
+    icon_classic_7: Classic 7
+    never: Never
+    always: Always
+    on_low_dpi: On low-DPI displays
+    only_retina: Only on Retina displays
+    only_named_colors: Only for named colors
+    when_windowed: When windowed
+    only_on_hover: Only on hover
+    right: Right
+    left: Left
+    start_input_top: Start Input at the Top
+    pin_input_top: Pin Input to the Top
+    pin_input_bottom: Pin Input to the Bottom
+    toggle_input_mode: Toggle Input Mode (Warp/Classic)
+    always_show_tab_bar: Always show tab bar
+    hide_tab_bar_fullscreen: Hide tab bar if fullscreen
+    show_tab_bar_hover: Only show tab bar on hover
+  features:
+    copy_on_select: copy on select within the terminal
+    linux_clipboard: linux selection clipboard
+    autocomplete_symbols: autocomplete quotes, parentheses, and brackets
+    restore_session: restore windows, tabs, and panes on startup
+    left_option_meta: Left Option key is Meta
+    right_option_meta: Right Option key is Meta
+    left_alt_meta: Left Alt key is Meta
+    right_alt_meta: Right Alt key is Meta
+    scroll_reporting: scroll reporting
+    completions_typing: completions while typing
+    command_corrections: command corrections
+    syntax_highlighting: syntax highlighting
+    audible_bell: audible terminal bell
+    autosuggestions: autosuggestions
+    autosuggestion_hint: autosuggestion keybinding hint
+    autosuggestion_ignore: autosuggestion ignore button
+    ssh_wrapper: Warp SSH wrapper
+    tooltip_links: show tooltip on click on links
+    long_running_notifications: long-running command notifications
+    agent_notifications: agent task completion notifications
+    attention_notifications: needs-attention notifications
+    notification_sounds: notification sounds
+    in_app_notifications: in-app agent notifications
+    quit_warning: quit warning modal
+    mouse_reporting: mouse reporting
+    alias_expansion: alias expansion
+    middle_click_paste: middle-click paste
+    code_default_editor: code as default editor
+    input_hint: input hint text
+    vim_keybindings: editing commands with Vim keybindings
+    tab_key: Tab
+  keybindings:
+    search_placeholder: Search by name or by keys (ex. "cmd d")
+    shortcut_conflict_warning: This shortcut conflicts with other keybinds
+    default_button: Default
+    cancel_button: Cancel
+    clear_button: Clear
+    save_button: Save
+    add_custom_desc: Add your own custom keybindings to existing actions below.
+    use_word: Use
+    reference_desc: to reference these keybindings in a side pane at anytime.
+    not_synced: Keyboard shortcuts are not synced to the cloud
+    configure: Configure keyboard shortcuts
+    command_column: Command
+    press_new_shortcut: Press new keyboard shortcut
+  privacy:
+    safe_mode_title: Secret redaction
+    safe_mode_description: When enabled, Warp will detect and redact potentially-sensitive values such as passwords and API keys in command outputs.
+    custom_secret_title: Custom secret redaction
+    custom_secret_description: When enabled, any terminal output that matches a specified regex pattern will be treated as a secret and redacted.
+    telemetry_title: Help improve Warp
+    telemetry_description: Help improve Warp by sending anonymous usage data and diagnostics. No terminal input or output is collected.
+    telemetry_description_old: Help improve Warp by sending anonymous usage data.
+    telemetry_free_tier_note: On the free tier, analytics must be enabled to use AI features.
+    data_management_title: Manage your data
+    data_management_description: View and manage your stored data, including terminal history and AI conversations.
+    data_management_link: Visit the data management page
+    policy_title: Privacy policy
+    policy_link: Read Warp's privacy policy
+    add_regex_pattern: Add regex pattern
+    personal: Personal
+    enterprise: Enterprise
+    enterprise_cannot_modify: Enterprise secret redaction cannot be modified.
+    no_enterprise_regexes: No enterprise regexes have been configured by your organization.
+    recommended: Recommended
+    add_all: Add all
+    enabled_by_org: Enabled by your organization.
+    secret_visual_mode: Secret visual redaction mode
+    add_regex: Add regex
+    managed_by_org: This setting is managed by your organization.
+    read_more_data: Read more about Warp's use of data
+    send_crash_reports: Send crash reports
+    crash_reports_desc: Crash reports assist with debugging and stability improvements.
+    store_ai_cloud: Store AI conversations in the cloud
+    network_log_console: Network log console
+    view_network_logging: View network logging
+  ai:
+    next_command_desc: Let AI suggest the next command to run based on previous output.
+    prompt_suggestions_desc: Let AI suggest natural language prompts based on your terminal context.
+    suggested_code_banners_desc: Let AI suggest code diffs and queries based on your terminal context.
+    natural_language_autosuggestions: Let AI suggest natural language autosuggestions based on your terminal context.
+    shared_block_title_desc: Let AI generate a title for your shared block based on the content.
+    git_operations_desc: Let AI generate commit messages and pull request descriptions.
+    agent_decides: Agent decides
+    always_allow: Always allow
+    always_ask: Always ask
+    ask_on_first_write: Ask on first write
+    select_mcp_servers: Select MCP servers
+    add_profile: Add Profile
+    add_custom_model: + Add custom model
+    add_custom_endpoint: Add custom endpoint
+    new_tab: New Tab
+    split_pane: Split Pane
+    edit: Edit
+    edit_custom_endpoint: Edit custom endpoint
+    endpoint_added: Endpoint added
+    endpoint_saved: Endpoint saved
+  code:
+    feature_name: Code
+    init_settings_header: Initialization Settings
+    codebase_indexing: Codebase indexing
+    index_description: Warp can automatically index code repositories to provide context-aware AI assistance.
+    indexing_ignore_desc: To exclude specific files or directories from indexing, create a .warpindexingignore file.
+    auto_index_name: Index new folders by default
+    auto_index_desc: When set to true, Warp will automatically index new folders opened in the terminal.
+    indexing_disabled_admin: Team admins have disabled codebase indexing.
+    indexing_enabled_admin: Team admins have enabled codebase indexing.
+    indexing_disabled_ai: AI Features must be enabled to use codebase indexing.
+    index_limit_reached: You have reached the maximum number of codebase indices.
+    codebase_indexing_title: Codebase Indexing
+    editor_code_review: Editor and Code Review
+    index_new_folder: Index new folder
+    initialized_folders: Initialized / indexed folders
+    no_folders: No folders have been initialized yet.
+    open_project_rules: Open project rules
+    indexing_label: INDEXING
+    no_index_created: No index created
+    syncing: Syncing...
+    synced: Synced
+    codebase_too_large: Codebase too large
+    stale: Stale
+    failed: Failed
+    no_index_built: No index built
+    index_limit_reached_status: Index limit reached
+    unavailable: Unavailable
+    disabled: Disabled
+    queued: Queued
+    indexing_progress: Indexing...
+workspace:
+  project_explorer: Project explorer
+  global_search: Global search
+  warp_drive: Warp Drive
+  agent_conversations: Agent conversations
+  code_review_panel: Code review panel
+  agent_management_panel: Agent management panel
+  tabs_panel: Tabs panel
+  tools_panel: Tools panel
+  notifications: Notifications
+  new_tab: New Tab
+  tab_configs: Tab configs
+  settings: Settings
+  sign_up: Sign up
+  warp_essentials: Warp Essentials
+  update_relaunch: Update and relaunch Warp
+  update_warp_manually: Update Warp manually
+  update_warp: Update Warp
+  whats_new: What's new
+  keyboard_shortcuts: Keyboard shortcuts
+  documentation: Documentation
+  feedback: Feedback
+  view_logs: View Warp logs
+  slack: Slack
+  billing_usage: Billing and usage
+  upgrade: Upgrade
+  invite_friend: Invite a friend
+  log_out: Log out
+  sign_in: Sign in
+  agent: Agent
+  terminal: Terminal
+  cloud_agent: Cloud Agent
+  new_tab_config: New tab config
+  new_tab_group: New tab group
+  new_worktree_config: New worktree config
+  reopen_closed: Reopen closed session
+  out_of_date_banner: Your app is out of date and some features may not work as expected. Please update immediately.
+  update_now: Update now
+  login_expired: Your login has expired.
+  offline_warning: Some features may be unavailable offline
+  out_of_date_needs_update: Your app is out of date and needs to update.
+  restart_and_update: Restart app and update now
+  warp_updated: Warp updated!
+  conversation_deleted: Conversation deleted
+  failed_load_conversation: Failed to load conversation.
+  search_repos: Search repos
+  search_tabs: Search tabs...
+  search_sessions: Search sessions, agents, files...
+  rearrange_toolbar_items: Re-arrange toolbar items
+  local_docker_sandbox: Local Docker Sandbox
+  move_group_up: Move group up
+  move_group_down: Move group down
+  close_all_tabs_in_group: Close all tabs in group
+  close_other_tabs: Close other tabs
+  close_tabs_above: Close tabs above
+  close_tabs_below: Close tabs below
+  ungroup_tabs: Ungroup tabs
+  new_tab_in_group: New tab in group
+  rename: Rename
+  rename_pane: Rename pane
+  reset_pane_name: Reset pane name
+  rename_active_pane: Rename active pane
+  reset_active_pane_name: Reset active pane name
+  current_version: Current version is %{version}
+  install_update: Install update (%{version})
+  updating_to: Updating to (%{version})
+  untitled_pane: Untitled pane
+  new_group: New Group
+  untitled_group: Untitled group
+  conversation: Conversation
+  install_update_tab: Install Update
+  new_api_key: New API key
+  add_new_repo: ' + Add new repo'
+  tab_config_chip_text: Access your tab configs here.
+  open_tab_config: 'Open: %{name}'
+  remote_control_link_copied: Remote control link copied.
+  failed_load_conversation_data: Failed to load conversation data.
+  out_of_ai_credits: Looks like you're out of AI credits.
+  failed_load_conversation_for_fork: Failed to load conversation for forking.
+  conversation_forking_failed: Conversation forking failed.
+  forked_conversation: Forked "%{title}"
+  no_notification_permission: Warp doesn't have permission to send desktop notifications.
+  starting_cloud_environment: Starting cloud environment for this session...
+  resource_not_found: Resource not found or access denied
+  no_pane_for_context: No terminal pane open. Open a new pane to attach as context.
+  plan_already_in_context: This plan is already in context.
+  command_still_running: A command in this session is still running.
+  cannot_open_new_session: Cannot open a new terminal session
+  plan_synced: Plan synced to your Warp Drive
+  failed_remove_tab_config: 'Failed to remove tab config: %{error}'
+  staging_api_call_failed: Staging API call failed. Did your IP address change?
+  failed_load_tab_config: 'Failed to load tab config %{path}: %{error}'
+  failed_create_log_bundle: 'Failed to create log bundle: %{error}'
+  cli_install_success: Successfully installed the Oz CLI! You can now run '%{command}' from the command line.
+  cli_uninstall_success: Successfully uninstalled the Oz command.
+  failed_install_cli: 'Failed to install Oz command: %{error}'
+  failed_uninstall_cli: 'Failed to uninstall Oz command: %{error}'
+  handoff_open_cloud_pane_failed: Couldn't open a cloud pane for handoff. Try again, or restart Warp if this keeps happening.
+  handoff_no_active_session: No active terminal session to hand off. Focus a pane and try again.
+  handoff_command_running: Can't hand off while a command is running. Cancel the command or wait for it to finish.
+  handoff_conversation_not_synced: Your conversation hasn't synced to the cloud yet. Try sending another message, then hand off again.
+  handoff_start_failed: Couldn't start the handoff. Check your network connection and try again.
+  handoff_save_failed: Couldn't save your conversation locally. Try sending another message, then hand off again.
+  open_file: Open file
+  learn_more: Learn more
+  upgrade_for_credits: Upgrade for more credits.
+  troubleshoot_notifications: Troubleshoot notifications
+  view_changelog: View changelog
+  view_link: View
+  undo: Undo
+  check_latest_version: Check out the latest version and try again.
+  fix_with_oz: Fix with Oz
+  workflow_no_longer_available: This workflow is no longer available.
+  warp_unable_launch_new_version: Warp was unable to launch the new installed version.
+  disabled_all_sync_inputs: Disabled all synchronized inputs.
+  failed_delete_conversation: Failed to delete conversation. Please exit the agent view and try again.
+  more_info: More info
+menus:
+  warp: Warp
+  file: File
+  edit: Edit
+  view: View
+  tab: Tab
+  ai: AI
+  blocks: Blocks
+  drive: Drive
+  window: Window
+  help: Help
+  new_window: New Window
+  preferences: Preferences
+  privacy_policy: Privacy Policy...
+  debug: Debug
+  set_default_terminal: Set Warp as Default Terminal
+  log_out: Log out
+  open_recent: Open Recent
+  use_warps_prompt: Use Warp's Prompt
+  copy_on_select: Copy on Select within the Terminal
+  synchronize_inputs: Synchronize Inputs
+  toggle_mouse_reporting: Toggle Mouse Reporting
+  toggle_scroll_reporting: Toggle Scroll Reporting
+  toggle_focus_reporting: Toggle Focus Reporting
+  compact_mode: Compact Mode
+  new_terminal_tab: New Terminal Tab
+  new_agent_tab: New Agent Tab
+  save_new: Save New...
+  send_feedback: Send Feedback...
+  warp_documentation: Warp Documentation...
+  github_issues: GitHub Issues...
+  warp_slack_community: Warp Slack Community...
+  show_init_block: Show Initialization Block
+  hide_init_block: Hide Initialization Block
+  show_inband_blocks: Show In-band Command Blocks
+  hide_inband_blocks: Hide In-band Command Blocks
+  show_ssh_blocks: Show Warpified SSH Blocks
+  hide_ssh_blocks: Hide Warpified SSH Blocks
+  enable_shell_debug: Enable Shell Debug Mode (-x) for New Sessions
+  disable_shell_debug: Disable Shell Debug Mode (-x) for New Sessions
+  enable_inband_generators: Enable In-band Generators for New Sessions
+  disable_inband_generators: Disable in-band generators for new sessions
+  enable_pty_recording: Enable PTY Recording Mode (warp.pty.recording)
+  disable_pty_recording: Disable PTY Recording Mode (warp.pty.recording)
+  export_settings_csv: Export Default Settings as CSV to home dir
+  manually_toggle_network: Manually Toggle Network Status
+  create_anonymous_user: Create anonymous user
+dialogs:
+  yes_close: Yes, close
+  yes_quit: Yes, quit
+  save: Save
+  dont_save: Don't Save
+  show_running_processes: Show running processes
+  cancel: Cancel
+  close_pane_title: Close pane?
+  close_tab_title: Close tab?
+  close_tabs_title: Close tabs?
+  close_window_title: Close window?
+  quit_warp_title: Quit Warp?
+  save_changes_title: Save changes?
+  dont_show_again: Don't show again.
+  close_session: Close session
+  close_session_title: Close session?
+  close_shared_session_desc: You are about to close a session that is currently being shared. Closing it will end sharing for everyone.
+  delete: Delete
+  delete_conversation_title: Delete conversation?
+  delete_conversation_named_title: Delete '%{name}'?
+  delete_conversation_desc: This conversation will be permanently deleted. This action cannot be undone.
+  rewind: Rewind
+  rewind_desc: Are you sure you want to rewind? This will restore your code and conversation to before this point, and cancel any commands the agent is currently running. A copy of the original conversation will be saved in your conversation history.
+  rewind_info: Rewinding does not affect files edited manually or via shell commands.
+  open_in_desktop: Open in Warp Desktop?
+  download_desktop: Download Warp Desktop?
+  open_in_warp: Open in Warp
+  download: Download
+  true: 'Yes'
+  learn_more: Learn more
+  future_links_desktop: Future links will automatically open on desktop.
+search:
+  search_command: Search for a command
+  no_results: No results found
+  no_results_found: No results found.
+  active_pane_conversations: Active pane conversations
+  other_active_conversations: Other active conversations
+  past_conversations: Past conversations
+  new_conversation: New conversation
+  fork_current_conversation: Fork current conversation
+  fork_conversation: Fork conversation
+  current: Current
+  running: Running...
+  completed: Completed
+  completed_over_hour: Completed over 1 hour ago
+  completed_minute: Completed %{mins} minute ago
+  completed_minutes: Completed %{mins} minutes ago
+  no_timestamp: No timestamp found
+  empty_session: Empty Session
+  create_new_tab: Create New Tab
+  create_new_window: Create New Window
+  split_pane_down: Split Pane Down
+  split_pane_right: Split Pane Right
+  split_pane_up: Split Pane Up
+  split_pane_left: Split Pane Left
+  search_history: Search your history, workflows, and more
+  loading: Loading...
+  upgrade: Upgrade
+  out_of_credits: 'Looks like you''re out of credits. '
+  out_of_credits_contact_admin: Looks like you're out of credits. Contact a team admin to upgrade for more credits.
+  for_more_credits: ' for more credits.'
+  ask_warp_ai: Ask Warp AI for command suggestions
+  translate_command: Translate into shell command using Warp AI
+  error_no_results: No results found. Please try again with a more specific query.
+  error_something_wrong: Something went wrong. Please try again.
+  error_rate_limited: Looks like you're out of AI credits. Please try again later.
+  command_search: Command Search
+  looking_for: I'm looking for...
+  example_queries: Example queries
+  welcome_placeholder: Code, build, or search for anything...
+  add_repository: Add repository
+  terminal_session: Terminal session
+  search_reference: Search for a reference
+  not_visible: Not visible to other users
+  error_finding_results: Error finding results
+  untitled: Untitled
+  recent: Recent
+  suggested: Suggested
+  cannot_switch_conversation: Cannot switch conversations while agent is monitoring a command.
+  cannot_start_conversation: Cannot start a new conversation while agent is monitoring a command.
+  selected_tab: 'Selected tab: %{name}.'
+  navigate_to_tab: 'Press enter to navigate to tab: %{name}.'
+  selected_item: Selected %{name}.
+  launch_config_help: Press enter to use this launch configuration.
+  navigate_to_session: Press enter to navigate to this session.
+  selected_session: Selected %{prompt}. %{context}.
+  section_label: 'Section: %{title}'
+  selected_option: Selected %{name}.
+  launch_session_help: Press enter to launch this session.
+  directory_label: 'Directory: %{path}'
+  file_label: 'File: %{path}'
+  navigate_to_directory: Press Enter to navigate to this directory
+  open_file_help: Press Enter to open this file
+  create_file_named: Create a file named %{name}…
+  create_file_label: 'Create file: %{name}'
+  create_file_help: Press Enter to create %{name} in the current directory
+  notebook_label: 'Notebook: %{title}'
+  workflow_label: 'Workflow: %{name}'
+  env_vars_label: 'Environment Variables: %{name}'
+  repo_label: 'Repo: %{path}'
+  conversation_label: 'Conversation: %{title}'
+  fork_conversation_label: Fork current conversation (%{title})
+  navigate_to_conversation: Press enter to navigate to conversation "%{title}".
+  fork_conversation_help: Press enter to fork the current conversation into a new conversation.
+  new_conversation_help: Press enter to create a new conversation.
+  loading_suggestions: Loading %{filter} suggestions
+  selected_result: Selected %{label}
+commands:
+  new_conversation: Start a new conversation
+  new_cloud_conversation: Start a new cloud agent conversation
+  add_mcp: Add a new MCP server via the MCP settings page
+  pull_pr_comments: Pull GitHub PR review comments
+  create_environment: Create an Oz environment (Docker image + repos) via guided setup
+  create_docker_sandbox: Create a new docker sandbox terminal session
+  create_new_project: Have Oz walk you through creating a new coding project
+  open_skill: Open a skill's markdown file in Warp's built-in editor
+  invoke_skill: Invoke a skill
+  add_prompt: Add new Agent prompt
+  add_rule: Add a new global rule for the agent
+  open_file: Open a file in Warp's code editor
+  rename_tab: Rename the current tab
+  set_tab_color: Set the color of the current tab
+  fork_conversation: Fork the current conversation in a new pane or a new tab
+  handoff: Hand off this conversation to a cloud agent
+  open_code_review: Open code review
+  index: Index this codebase
+  init: Index this codebase and generate an AGENTS.md file
+  open_project_rules: Open the project rules file (AGENTS.md)
+  open_mcp_servers: Open MCP servers
+  open_settings_file: Open settings file (TOML)
+  changelog: Open the latest changelog
+  send_feedback: Send feedback
+  switch_repo: Switch to another indexed repository
+  open_rules: View all of your global and project rules
+  new_alias: Start a new conversation (alias for /agent)
+  switch_model: Switch the base agent model
+  switch_host: Switch the cloud agent execution host
+  switch_harness: Switch the cloud agent harness
+  switch_environment: Switch the cloud agent environment
+  switch_profile: Switch the active execution profile
+  plan: Prompt the agent to do some research and create a plan for a task
+  orchestrate: Break a task into subtasks and run them in parallel with multiple agents
+  compact: Free up context by summarizing convo history
+  compact_and: Compact conversation and then send a follow-up prompt
+  queue: Queue a prompt to send after the agent finishes responding
+  fork_and_compact: Fork current conversation and compact it in the forked copy
+  fork_from: Fork conversation from a specific query
+  continue_locally: Continue this cloud conversation locally
+  usage: Open billing and usage settings
+  remote_control: Start remote control for this session
+  cost: Toggle credit usage details
+  conversations: Open conversation history
+  prompts: Search saved prompts
+  rewind: Rewind to a previous point in the conversation
+  export_clipboard: Export current conversation to clipboard in markdown format
+  export_file: Export current conversation to a markdown file
+ai_agent:
+  agent_waiting: Agent waiting for instructions...
+  warping: Warping...
+  adjusting_tasks: Adjusting tasks...
+  generating_fix: Generating fix...
+  creating_diff: Creating diff...
+  preparing_question: Preparing question...
+  generating_plan: Generating plan...
+  updating_plan: Updating plan...
+  summarizing_conversation: Summarizing conversation...
+  summarizing_command_output: Summarizing command output...
+  searching_codebase: Searching codebase...
+  reading_files: Reading files...
+  grepping: Grepping...
+  finding_files: Finding files...
+  executing_command: Executing command...
+  writing_command_input: Writing command input...
+  waiting_command_exit: Waiting for command to exit...
+  searching_web: Searching the web...
+  fetching_pr_comments: Fetching PR comments...
+  generating_command: Generating command...
+  permission_write_command: Can I write the following to this running command?
+  permission_file_access: Grant access to the following files?
+  permission_repo_access: Grant access to the following repository?
+  permission_search_files: OK if I search the files in this directory?
+  permission_run_command: OK if I run this command and read the output?
+  permission_call_mcp_tool: OK if I call this MCP tool?
+  permission_upload_artifact: Grant access to upload this artifact?
+  permission_transfer_control: Agent is asking you to take control.
+  take_over: Take over
+  take_over_tooltip: Take over control of the command
+  stop_agent_task: Stop agent task
+  monitoring_command: Agent is monitoring command...
+  needs_input: Agent needs your input to continue
+  user_in_control: User is in control.
+  user_in_control_short: User in control
+  paused_user_in_control: Paused agent. User is in control.
+  agent_errored: Agent ran into an issue. Take over control.
+  viewing_command_detail: Viewing command detail
+  viewing_mcp_tool_detail: Viewing MCP tool call detail
+  thinking: Thinking
+  thought_for: Thought for %{duration}
+  good_response: Good response
+  bad_response: Bad response
+  continue_conversation: Continue conversation
+  fork_conversation: Fork conversation
+  show_credit_details: Show credit usage details
+  resume_conversation: Resume conversation
+  conversation_summarized: Conversation summarized
+  stopped_task: Stopped task
+  stopped_task_named: 'Stopped task: "%{name}"'
+  stopped_task_progress: 'Stopped task %{current}/%{total}: "%{name}"'
+  reject: Reject
+  run: Run
+  edit: Edit
+  done: Done
+  auto_approve: Auto-approve
+  cancel: Cancel
+  refine: Refine
+  accept: Accept
+  accept_continue: Accept and continue with agent
+  iterate_with_agent: Iterate with agent
+  dismiss: Dismiss
+  review_changes: Review changes
+  expand: Expand
+  collapse: Collapse
+  prompt_to_interact: Prompt agent to interact with
+  waiting_instructions: Agent is waiting on instructions
+  waiting_command_exit_header: Agent is waiting for command to exit
+  needs_permission: Agent needs your permission to continue
+  agent_in_control: Agent is in control
+  user_in_control_header: User is in control
+  start_conversation: Send a prompt below to start a new conversation
+  new_oz_conversation: New Oz agent conversation
+  new_oz_cloud_conversation: New Oz cloud agent conversation
+  start_agent_conversation: start a new agent conversation
+  start_cloud_agent_conversation: start a new cloud agent conversation
+  tasks: Tasks
+  outdated: Outdated
+  setting_up_env: Setting up environment
+  exit: Exit
+  exit_agent_input: Exit agent input
+  show_responses: Show responses
+  hide_responses: Hide responses
+  show_agent_responses: Show agent responses
+  hide_agent_responses: Hide agent responses
+  failed_read_files: Failed to read files
+  searched: Searched
+  searching: Searching
+  always_allow_file_access: Always allow file access for coding tasks
+  always_allow_file_access_repo: Always allow file access for this repo
+  manage_ai_autonomy: Manage AI Autonomy permissions
+  open_skill: Open skill
+  new_conversation_started: New conversation started
+  continuing_conversation: Continuing current conversation
+  new_conversation_cancelled: New conversation suggestion cancelled
+  start_new_conversation: Start a new conversation
+  grep_for: 'Grep for '
+  grepping_for: 'Grepping for '
+  grep_patterns: Grep for the following patterns in %{path}
+  grepping_patterns_in: Grepping for the following patterns in %{path}
+  cancelled_grep_patterns: Cancelled grep for the following patterns in %{path}
+  search_files_match: 'Search for files that match '
+  finding_files_match: 'Finding files that match '
+  find_files_patterns: Find files that match the following patterns in %{path}
+  finding_files_patterns: Finding files that match the following patterns in %{path}
+  cancelled_search_files_patterns: Cancelled search for files that match the following patterns in %{path}
+  view_screenshot: View screenshot
+  references: References
+  debug_output: Debug output
+  listing_messages: Listing messages
+  grepping_patterns: Grepping for patterns
+  grepping_patterns_detail: 'Grepping for patterns: %{patterns}'
+  reading_messages: Reading %{count} messages
+  searching_in: Searching in %{path}
+  mermaid_diagram: Mermaid diagram
+  error_apology: I'm sorry, I couldn't complete that request.
+  internal_error: Internal Warp error.
+drive:
+  title: Warp Drive
+  share_desc: Share commands & knowledge with your teammates.
+  folder: Folder
+  notebook: Notebook
+  workflow: Workflow
+  prompt: Prompt
+  env_vars: Environment variables
+  new_folder: New folder
+  new_notebook: New notebook
+  new_workflow: New workflow
+  new_prompt: New prompt
+  new_env_vars: New environment variables
+  import: Import
+  remove: Remove
+  offline_readonly: You are offline. Some files will be read only.
+  sort_by: Sort by
+  retry_sync: Retry sync
+  empty_trash: Empty trash
+  trash_header: TRASH
+  trash: Trash
+  trash_retention: Items in the trash will be deleted forever after 30 days.
+  syncing: Syncing Warp Drive
+  sign_up: Sign up
+  compare_plans: Compare plans
+  manage_billing: Manage billing
+  create_team: Create team
+  rename: Rename
+  copy_link: Copy link
+  share: Share
+  duplicate: Duplicate
+  export: Export
+  open: Open
+  edit: Edit
+  restore: Restore
+  delete_forever: Delete forever
+  attach_to_session: Attach to active session
+  copy_id: Copy id
+  copy_variables: Copy variables
+  load_in_subshell: Load in subshell
+  open_on_desktop: Open on Desktop
+  collapse_all: Collapse all
+  retry: Retry
+  revert_to_server: Revert to server
+  copy_prompt: Copy prompt
+  copy_workflow_text: Copy workflow text
+  cancel: Cancel
+  create: Create
+  confirm_delete_team: Are you sure you want to delete this team?
+  confirm_leave_team: Are you sure you want to leave this team?
+  confirm_remove_member: Are you sure you want to remove this member?
+  delete_team_body: Deleting this team will permanently delete it and all of its related content, including billing information or credits. You will not be able to restore them.
+  leave_team_body: You will need to be reinvited in order to rejoin.
+  leave_team_reload_credits_body: If you leave this team, you'll lose access to any remaining reload credits tied to it. You'll regain access to any unused, non-expired credits if you rejoin the same team later.
+  remove_member_reload_credits_body: This member will lose access to any remaining reload credits tied to this team. If they rejoin later, they'll regain access to any unused, non-expired credits.
+  yes_delete: Yes, delete
+  yes_leave: Yes, leave
+  leave_team: Leave Team
+  remove_member: Remove Member
+  confirm_empty_trash: Are you sure you want to empty the trash?
+  empty_trash_body: This action cannot be undone.
+  yes_empty_trash: Yes, empty trash
+  notebook_name: Notebook name
+  folder_name: Folder name
+  collection_name: Collection name
+  no_access: No access
+  emails: Emails
+  invite: Invite
+  who_has_access: Who has access
+  only_people_invited: Only people invited
+  anyone_with_link: Anyone with the link
+  share_qr_code: Share session QR code
+  download_qr: Download QR code
+  show_qr: Show QR code
+  untitled_workflow: Untitled workflow
+  add_description: Add a description
+  new_argument: New argument
+  description: Description
+  default_value: Default value (optional)
+  save_workflow: Save workflow
+  keep_editing: Keep editing
+  discard_changes: Discard changes
+  copy_workflow: Copy workflow text
+  unsaved_changes: You have unsaved changes.
+  finished_exporting: Finished exporting objects
+  export_failed: Export failed
+  exported_object: Exported object
+  team_zero_state: Drag or move a personal workflow or notebook here to share it with your team.
+  sign_up_desc: Sign up for free to increase your storage limit and unlock more features.
+  only_invited_teammates: Only invited teammates
+  teammates_with_link: Teammates with the link
+  notebooks_plural: Notebooks
+  workflows_plural: Workflows
+  env_vars_plural: Environment Variables
+  folders_plural: Folders
+  agent_workflows_plural: Agent Workflows
+  rules_plural: Rules
+  rename_button: Rename
+  untitled: Untitled
+  run_out_of_type: You've run out of %{object_type}s on your plan.
+  upgrade_banner: Upgrade your plan to get more.
+  payment_issue: Your team has a payment issue.
+  payment_update: Update your billing information.
+  payment_contact_support: Contact support to resolve.
+  payment_contact_admin: Contact your team admin to resolve.
+  view_teams_to_join: View teams to join
+  view_team_to_join: View team to join
+  or: Or
+  collaborate_teammates: Collaborate with %{count} of your teammates already on Warp.
+  share_object: Share Object
+  move_to: Move to %{name}
+  open_in_finder: Open in Finder
+  open_in_folder: Open in folder
+  exported_name: Exported %{name}
+  failed_to_export: Failed to export %{name}
+  ai_fact: AI Fact
+  mcp_server: MCP Server
+  mcp_servers_plural: MCP Servers
+  autofill: Autofill
+  loading: Loading
+  ai_assist_tooltip: Generate a title, descriptions, or parameters with Warp AI
+  copied_link_to: Copied link to %{name}.
+  restricted_access_prefix: 'You must have full access to manage permissions. You have '
+  restricted_access_suffix: ' access.'
+  team_full_permissions: Team objects automatically grant full permissions to team members
+  owner_full_permissions: Owners always have full permissions on their objects
+  unknown: Unknown
+  unable_download_qr: Unable to download QR code.
+  qr_downloaded: QR code downloaded.
+  unable_create_qr: Unable to create QR code for this session link.
+  already_shared_with: Already shared with %{names}
+  invalid_address: 'Invalid address: %{addresses}'
+  live_session_started: Live session started at %{time} on %{date}
+  close: Close
+  save: Save
+  new_enum: New Enum
+  edit_enum: Edit Enum
+  name: Name
+  variant: Variant
+  variants: Variants
+  new_enum_button: New
+  ai_bad_command: This command could not be parsed. Please modify it and try again.
+  ai_error: Something went wrong. Please try again.
+  ai_rate_limited: You've exceeded the rate limit. Please try again later.
+  ai_credits_contact_admin: Looks like you're out of AI credits. Contact a team admin to upgrade your plan.
+  preparing: Preparing...
+  choose_files: Choose files...
+  learn_file_support: Learn about file support and formatting
+  from_prefix: 'From '
+  unknown_user: unknown user
+  unknown_team: unknown team
+  sort_last_updated: Last updated
+  sort_last_trashed: Last trashed
+  sort_a_to_z: A to Z
+  sort_z_to_a: Z to A
+  sort_type: Type
+  inherited_from: 'Inherited from '
+  inherited_permission: Inherited permission
+  edit_inherited_permissions: Edit inherited permissions on the parent folder
+  cannot_edit_inherited: Cannot edit inherited permissions
+auth:
+  sign_up: Sign up
+  sign_up_for_warp: Sign up for Warp
+  sign_in: Sign in
+  already_have_account: 'Already have an account? '
+  dont_want_sign_in: 'Don''t want to sign in right now? '
+  skip_for_now: Skip for now
+  skip_login_confirm: Are you sure you want to skip login?
+  skip_login_warning: You can sign up later, but some features, such as AI,
+  skip_login_logged_in_only: 'are only available to logged-in users. '
+  yes_skip_login: Yes, skip login
+  welcome: Welcome to Warp!
+  terms_agreement: 'By continuing, you agree to Warp''s '
+  terms_of_service: Terms of Service
+  privacy_settings: Privacy Settings
+  sign_in_browser: "Sign in on your browser \nto continue"
+  browser_not_launched: 'If your browser hasn''t launched, '
+  copy_url: copy the URL
+  open_page_manually: and open the page manually.
+  paste_token_link: Click here to paste your token from the browser
+  offline_message: You are currently offline. An internet connection is required to use Warp for the first time.
+  learn_more: Learn more
+  offline_features: All of Warp's non-cloud features work offline.
+  using_warp_offline: Using Warp Offline
+  dismiss: Dismiss
+  done: Done
+  help_improve: Help improve Warp
+  send_crash_reports: Send crash reports
+  store_ai_cloud: Store AI conversations in the cloud
+  new_login_detected: New login detected
+  delete_personal_data: Delete personal Warp Drive objects and preferences?
+  export_data: Export your data
+  export_data_suffix: ' to import later.'
+  override_description: It looks like you logged into a Warp account through a web browser. If you continue, any personal Warp drive objects and preferences from this anonymous session with be permanently deleted.
+  override_confirmation_warning: This cannot be undone.
+  cancel: Cancel
+  continue_btn: Continue
+  enter_auth_token: Enter auth token
+  paste_token_heading: Paste your auth token below
+  paste_token_subtitle: Paste your auth token from the browser to get complete login.
+  link_sso: Link SSO
+  sso_enabled: Your organization has enabled SSO for your account
+  sso_detail: Click the button below to link your Warp account to your SSO provider.
+  yes_log_out: Yes, log out
+  log_out_title: Log out?
+  show_running_processes: Show running processes
+  require_login_disclaimer: In order to use Warp's AI features or collaborate with others, please create an account.
+  drive_limit_disclaimer: In order to create more objects in Warp Drive, please create an account.
+  share_requirement_disclaimer: In order to share, please create an account.
+  opt_out_analytics: If you'd like to opt out of analytics and AI features,
+  adjust_privacy: 'you can adjust your '
+  auth_token_placeholder: Auth Token
+  browser_auth_token_placeholder: Browser auth token
+  offline_first_time: However, we require users to be online when using Warp for the first time in order to enable Warp's AI and cloud features.
+  offline_cloud_features: We offer cloud features to all users, and so we need an internet connection to meter AI usage, prevent abuse, and associate cloud objects with users. If you opt to use Warp logged-out, a unique ID will be attached to an anonymous user account in order to support these features.
+  telemetry_description_detail: High-level feature usage data helps Warp's product team prioritize the roadmap.
+  crash_reporting_description_detail: Crash reporting helps Warp's engineering team understand stability and improve performance.
+  cloud_storage_enabled_desc: Agent conversations can be shared with others and are retained when you log in on different devices. This data is only stored for product functionality, and Warp will not use it for analytics.
+  cloud_storage_disabled_desc: 'Agent conversations are only stored locally on your machine, are lost upon logout, and cannot be shared. Note: conversation data for ambient agents are still stored in the cloud.'
+  get_started_drive: Get started with Warp Drive
+  get_started_ai: Get started with AI
+  drive_connect_subtitle: Connect your account to save and share notebooks, workflows, and more across devices.
+  ai_connect_subtitle: Connect your account to enable AI-powered planning, coding, and automation.
+  back: Back
+  disable_drive: Disable Warp Drive
+  disable_ai: Disable AI features
+  sign_in_browser_continue: Sign in on your browser to continue
+  and_open: ' and open'
+  the_page_manually: the page manually.
+  confirm_disable_drive: Are you sure you want to disable Warp Drive?
+  confirm_disable_ai: Are you sure you want to disable AI features?
+  disable_drive_body: 'Warp Drive lets you save workflows and knowledge across devices and share them with your team. By continuing, you won''t have access to the following features:'
+  disable_ai_body: 'Warp is better with AI. By continuing, you won''t have access to any of the following features:'
+  enable_drive: Enable Warp Drive
+  enable_ai: Enable AI features
+  privacy_opt_out_ai_prefix: 'If you''d like to opt out of analytics and AI features, you can adjust your '
+  privacy_opt_out_prefix: 'If you''d like to opt out of analytics, you can adjust your '
+  troubleshooting_docs: troubleshooting docs
+  error_invalid_token_pasted: An invalid auth token was entered into the modal.
+  error_invalid_token: Failed to log in. Try manually copying the auth token from the authentication web page and pasting into the modal.
+  error_login_failed: Request to log in failed.
+  error_signup_failed: Request to sign up failed.
+  error_invalid_state: The redirect URL pasted did not originate from this app. Please click the button below to try again.
+  error_troubleshooting_suffix: ' Not the first time? See our '

@@ -1,5 +1,6 @@
 //! Support for displaying inherited ACLs.
 
+use rust_i18n::t;
 use warp_core::ui::appearance::Appearance;
 use warpui::elements::{CrossAxisAlignment, Flex, MouseStateHandle, ParentElement as _};
 use warpui::ui_components::components::UiComponent as _;
@@ -48,7 +49,7 @@ impl InheritanceState {
 
         match folder_name {
             Some(folder_name) => {
-                let prefix = style::detail_text("Inherited from ", appearance)
+                let prefix = style::detail_text(t!("drive.inherited_from").to_string(), appearance)
                     .build()
                     .finish();
                 let source_folder = self.source_folder;
@@ -74,14 +75,17 @@ impl InheritanceState {
                         .with_children([prefix, folder_link])
                         .with_cross_axis_alignment(CrossAxisAlignment::Center)
                         .finish(),
-                    tooltip_text: "Edit inherited permissions on the parent folder",
+                    tooltip_text: t!("drive.edit_inherited_permissions").to_string(),
                 }
             }
             None => InheritanceDetails {
-                source_label: style::detail_text("Inherited permission", appearance)
-                    .build()
-                    .finish(),
-                tooltip_text: "Cannot edit inherited permissions",
+                source_label: style::detail_text(
+                    t!("drive.inherited_permission").to_string(),
+                    appearance,
+                )
+                .build()
+                .finish(),
+                tooltip_text: t!("drive.cannot_edit_inherited").to_string(),
             },
         }
     }
@@ -93,5 +97,5 @@ pub struct InheritanceDetails {
     /// permissions directly.
     pub source_label: Box<dyn Element>,
     /// A tooltip to show on disabled permission-editing controls.
-    pub tooltip_text: &'static str,
+    pub tooltip_text: String,
 }

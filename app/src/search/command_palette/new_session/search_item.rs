@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use fuzzy_match::FuzzyMatchResult;
 use ordered_float::OrderedFloat;
+use rust_i18n::t;
 use warpui::{AppContext, Element, SingletonEntity};
 
 use super::new_session_option::NewSessionOption;
@@ -74,10 +75,10 @@ impl crate::search::item::SearchItem for SearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Selected {}.", self.option.description())
+        t!("search.selected_option", name = self.option.description()).to_string()
     }
 
     fn accessibility_help_message(&self) -> Option<String> {
-        Some("Press enter to launch this session.".into())
+        Some(t!("search.launch_session_help").to_string())
     }
 }

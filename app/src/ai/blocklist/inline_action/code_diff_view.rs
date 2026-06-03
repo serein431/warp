@@ -15,6 +15,7 @@ use markdown_parser::{FormattedText, FormattedTextFragment, FormattedTextLine};
 use pathfinder_geometry::vector::vec2f;
 use rand::distributions::Alphanumeric;
 use rand::{thread_rng, Rng as _};
+use rust_i18n::t;
 use warp_core::features::FeatureFlag;
 use warp_core::platform::SessionPlatform;
 use warp_core::settings::ToggleableSetting;
@@ -101,16 +102,36 @@ use crate::view_components::DismissibleToast;
 use crate::workspace::ToastStack;
 use crate::{cmd_or_ctrl_shift, send_telemetry_from_ctx, TelemetryEvent};
 
-const REQUESTED_EDIT_CANCEL_LABEL: &str = "Cancel";
-const REQUESTED_EDIT_REFINE_LABEL: &str = "Refine";
-const REQUESTED_EDIT_ACCEPT_LABEL: &str = "Accept";
-const REQUESTED_EDIT_ACCEPT_AND_AUTOEXECUTE_LABEL: &str = "Auto-approve";
-const REQUESTED_EDIT_EDIT_LABEL: &str = "Edit";
-const REQUESTED_EDIT_MINIMIZE_LABEL: &str = "Done";
-const SUGGESTED_EDIT_ACCEPT_LABEL: &str = "Accept";
-const SUGGESTED_EDIT_ACCEPT_AND_CONTINUE_LABEL: &str = "Accept and continue with agent";
-const SUGGESTED_EDIT_ITERATE_WITH_AGENT_LABEL: &str = "Iterate with agent";
-const SUGGESTED_EDIT_DISMISS_LABEL: &str = "Dismiss";
+fn requested_edit_cancel_label() -> String {
+    t!("ai_agent.cancel").to_string()
+}
+fn requested_edit_refine_label() -> String {
+    t!("ai_agent.refine").to_string()
+}
+fn requested_edit_accept_label() -> String {
+    t!("ai_agent.accept").to_string()
+}
+fn requested_edit_accept_and_autoexecute_label() -> String {
+    t!("ai_agent.auto_approve").to_string()
+}
+fn requested_edit_edit_label() -> String {
+    t!("ai_agent.edit").to_string()
+}
+fn requested_edit_minimize_label() -> String {
+    t!("ai_agent.done").to_string()
+}
+fn suggested_edit_accept_label() -> String {
+    t!("ai_agent.accept").to_string()
+}
+fn suggested_edit_accept_and_continue_label() -> String {
+    t!("ai_agent.accept_continue").to_string()
+}
+fn suggested_edit_iterate_with_agent_label() -> String {
+    t!("ai_agent.iterate_with_agent").to_string()
+}
+fn suggested_edit_dismiss_label() -> String {
+    t!("ai_agent.dismiss").to_string()
+}
 const MAX_EDITOR_HEIGHT: f32 = 500.;
 const INLINE_EDITOR_HEIGHT: f32 = 94.;
 const INLINE_EDITOR_HEIGHT_EXPANDED: f32 = 400.;
@@ -507,15 +528,13 @@ impl CodeDiffView {
         let is_passive = self.is_passive();
         if is_passive {
             self.accept_split_button_menu.update(ctx, |menu, ctx| {
+                let accept_continue = suggested_edit_accept_and_continue_label();
                 menu.set_items(
-                    vec![MenuItemFields::new_multiline(
-                        SUGGESTED_EDIT_ACCEPT_AND_CONTINUE_LABEL,
-                        2,
-                    )
-                    .with_on_select_action(
-                        CodeDiffViewAction::AcceptPassiveDiffAndContinueWithAgent,
-                    )
-                    .into_item()],
+                    vec![MenuItemFields::new_multiline(&accept_continue, 2)
+                        .with_on_select_action(
+                            CodeDiffViewAction::AcceptPassiveDiffAndContinueWithAgent,
+                        )
+                        .into_item()],
                     ctx,
                 );
             });
@@ -530,19 +549,16 @@ impl CodeDiffView {
             .map(|k| k.displayed())
             .unwrap_or_default();
 
-            let accept_item = MenuItemFields::new_with_label(
-                REQUESTED_EDIT_ACCEPT_LABEL,
-                accept_keystroke.as_str(),
-            )
-            .with_on_select_action(CodeDiffViewAction::TryAccept)
-            .into_item();
+            let accept_label = requested_edit_accept_label();
+            let accept_item =
+                MenuItemFields::new_with_label(accept_label, accept_keystroke)
+                    .with_on_select_action(CodeDiffViewAction::TryAccept)
+                    .into_item();
 
-            let auto_item = MenuItemFields::new_with_label(
-                REQUESTED_EDIT_ACCEPT_AND_AUTOEXECUTE_LABEL,
-                auto_keystroke.as_str(),
-            )
-            .with_on_select_action(CodeDiffViewAction::AcceptAndAutoExecute)
-            .into_item();
+            let auto_label = requested_edit_accept_and_autoexecute_label();
+            let auto_item = MenuItemFields::new_with_label(auto_label, auto_keystroke)
+                .with_on_select_action(CodeDiffViewAction::AcceptAndAutoExecute)
+                .into_item();
 
             self.accept_split_button_menu.update(ctx, |menu, ctx| {
                 menu.set_items(vec![accept_item, auto_item], ctx);
@@ -784,12 +800,12 @@ impl CodeDiffView {
             .collect();
 
         let cancel_button_label = if is_passive {
-            SUGGESTED_EDIT_DISMISS_LABEL
+            suggested_edit_dismiss_label()
         } else {
-            REQUESTED_EDIT_REFINE_LABEL
+            requested_edit_refine_label()
         };
         let cancel_button = CompactibleActionButton::new(
-            cancel_button_label.to_string(),
+            cancel_button_label,
             Some(KeystrokeSource::Fixed(
                 CANCEL_REQUESTED_EDIT_KEYSTROKE.clone(),
             )),
@@ -801,7 +817,7 @@ impl CodeDiffView {
         );
 
         let edit_button = CompactibleActionButton::new(
-            REQUESTED_EDIT_EDIT_LABEL.to_string(),
+            requested_edit_edit_label(),
             Some(KeystrokeSource::Binding(EDIT_REQUESTED_EDIT_NAME)),
             ButtonSize::Small,
             CodeDiffViewAction::Edit,
@@ -811,7 +827,7 @@ impl CodeDiffView {
         );
 
         let minimize_button = CompactibleActionButton::new(
-            REQUESTED_EDIT_MINIMIZE_LABEL.to_string(),
+            requested_edit_minimize_label(),
             Some(KeystrokeSource::Fixed(
                 MINIMIZE_REQUESTED_EDIT_KEYSTROKE.clone(),
             )),
@@ -823,7 +839,7 @@ impl CodeDiffView {
         );
 
         let iterate_with_agent_button = CompactibleActionButton::new(
-            SUGGESTED_EDIT_ITERATE_WITH_AGENT_LABEL.to_string(),
+            suggested_edit_iterate_with_agent_label(),
             Some(KeystrokeSource::Binding(SET_INPUT_MODE_AGENT_ACTION_NAME)),
             ButtonSize::Small,
             CodeDiffViewAction::IterateOnPassiveDiffWithAgent,
@@ -834,9 +850,9 @@ impl CodeDiffView {
 
         let accept_and_autoexecute_split_button = CompactibleSplitActionButton::new(
             if is_passive {
-                SUGGESTED_EDIT_ACCEPT_LABEL.to_string()
+                suggested_edit_accept_label()
             } else {
-                REQUESTED_EDIT_ACCEPT_LABEL.to_string()
+                requested_edit_accept_label()
             },
             Some(accept_keystroke_source(is_passive)),
             ButtonSize::Small,
@@ -868,7 +884,7 @@ impl CodeDiffView {
         let code_review_button = ctx.add_typed_action_view(|ctx| {
             ActionButton::new("", NakedTheme)
                 .with_icon(Icon::Diff)
-                .with_tooltip("Review changes")
+                .with_tooltip(t!("ai_agent.review_changes"))
                 .with_width(icon_size(ctx))
                 .with_height(icon_size(ctx))
                 .on_click(|ctx| {
@@ -880,7 +896,7 @@ impl CodeDiffView {
         let expansion_button_collapsed = ctx.add_typed_action_view(|ctx| {
             ActionButton::new("", NakedTheme)
                 .with_icon(Icon::ChevronRight)
-                .with_tooltip("Expand")
+                .with_tooltip(t!("ai_agent.expand"))
                 .with_width(icon_size(ctx))
                 .with_height(icon_size(ctx))
                 .on_click(|ctx| {
@@ -891,7 +907,7 @@ impl CodeDiffView {
         let expansion_button_expanded = ctx.add_typed_action_view(|ctx| {
             ActionButton::new("", NakedTheme)
                 .with_icon(Icon::ChevronDown)
-                .with_tooltip("Collapse")
+                .with_tooltip(t!("ai_agent.collapse"))
                 .with_width(icon_size(ctx))
                 .with_height(icon_size(ctx))
                 .on_click(|ctx| {
@@ -2171,11 +2187,11 @@ impl CodeDiffView {
 
         if self.display_mode.is_embedded() {
             let label = if self.is_passive {
-                SUGGESTED_EDIT_DISMISS_LABEL
+                suggested_edit_dismiss_label()
             } else {
-                REQUESTED_EDIT_CANCEL_LABEL
+                requested_edit_cancel_label()
             };
-            self.cancel_button.set_label(label.to_string(), ctx);
+            self.cancel_button.set_label(label, ctx);
         }
 
         for diff in &self.pending_diffs {

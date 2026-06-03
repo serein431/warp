@@ -3,6 +3,7 @@ use std::path::PathBuf;
 
 use fuzzy_match::FuzzyMatchResult;
 use ordered_float::OrderedFloat;
+use rust_i18n::t;
 use warp_util::path::LineAndColumnArg;
 use warpui::elements::{Align, ConstrainedBox, Container, Flex, Icon, ParentElement, Text};
 use warpui::fonts::{Properties, Weight};
@@ -97,17 +98,21 @@ impl SearchItem for FileSearchItem {
 
     fn accessibility_label(&self) -> String {
         if self.is_directory {
-            format!("Directory: {}", self.path.display())
+            t!(
+                "search.directory_label",
+                path = self.path.display().to_string()
+            )
+            .to_string()
         } else {
-            format!("File: {}", self.path.display())
+            t!("search.file_label", path = self.path.display().to_string()).to_string()
         }
     }
 
     fn accessibility_help_message(&self) -> Option<String> {
         Some(if self.is_directory {
-            "Press Enter to navigate to this directory".to_string()
+            t!("search.navigate_to_directory").to_string()
         } else {
-            "Press Enter to open this file".to_string()
+            t!("search.open_file_help").to_string()
         })
     }
 
@@ -161,7 +166,7 @@ impl SearchItem for CreateFileSearchItem {
         let text_color = highlight_state.sub_text_fill(appearance).into_solid();
 
         let label = Text::new_inline(
-            format!("Create a file named {}…", &self.file_name),
+            t!("search.create_file_named", name = &self.file_name).to_string(),
             appearance.ui_font_family(),
             appearance.monospace_font_size(),
         )
@@ -195,14 +200,11 @@ impl SearchItem for CreateFileSearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Create file: {}", self.file_name)
+        t!("search.create_file_label", name = self.file_name).to_string()
     }
 
     fn accessibility_help_message(&self) -> Option<String> {
-        Some(format!(
-            "Press Enter to create {} in the current directory",
-            self.file_name
-        ))
+        Some(t!("search.create_file_help", name = self.file_name).to_string())
     }
 
     fn render_details(&self, _ctx: &AppContext) -> Option<Box<dyn Element>> {

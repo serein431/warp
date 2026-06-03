@@ -1,4 +1,5 @@
 use ordered_float::OrderedFloat;
+use rust_i18n::t;
 use warpui::elements::{Clipped, Container, Flex, Highlight, ParentElement, Shrinkable, Text};
 use warpui::fonts::{Properties, Weight};
 use warpui::{AppContext, Element, SingletonEntity};
@@ -149,6 +150,10 @@ impl SearchItem for WorkflowSearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Workflow: {}", self.cloud_workflow.model().data.name())
+        t!(
+            "search.workflow_label",
+            name = self.cloud_workflow.model().data.name()
+        )
+        .to_string()
     }
 }

@@ -38,6 +38,7 @@ pub enum CustomEndpointModalEvent {
         url: String,
         api_key: String,
         models: Vec<(String, Option<String>, Option<String>)>,
+        custom_headers: Vec<(String, String)>,
     },
     SaveEndpoint {
         index: usize,
@@ -45,6 +46,7 @@ pub enum CustomEndpointModalEvent {
         url: String,
         api_key: String,
         models: Vec<(String, Option<String>, Option<String>)>,
+        custom_headers: Vec<(String, String)>,
     },
     RemoveEndpoint {
         index: usize,
@@ -57,6 +59,8 @@ pub enum CustomEndpointModalAction {
     Save,
     AddModel,
     RemoveModel(usize),
+    AddHeader,
+    RemoveHeader(usize),
     RemoveEndpoint,
 }
 
@@ -67,14 +71,22 @@ struct ModelRow {
     config_key: Option<String>,
 }
 
+struct HeaderRow {
+    name_editor: ViewHandle<EditorView>,
+    value_editor: ViewHandle<EditorView>,
+    remove_mouse_state: MouseStateHandle,
+}
+
 pub struct CustomEndpointModal {
     endpoint_name_editor: ViewHandle<EditorView>,
     endpoint_url_editor: ViewHandle<EditorView>,
     api_key_editor: ViewHandle<EditorView>,
     model_rows: Vec<ModelRow>,
+    header_rows: Vec<HeaderRow>,
     cancel_button_mouse_state: MouseStateHandle,
     save_button_mouse_state: MouseStateHandle,
     add_model_button_mouse_state: MouseStateHandle,
+    add_header_button_mouse_state: MouseStateHandle,
     remove_endpoint_button: ViewHandle<ActionButton>,
     editing_index: Option<usize>,
     url_has_error: bool,
@@ -174,6 +186,19 @@ impl CustomEndpointModal {
             ));
         }
 
+        let mut header_rows = Vec::new();
+        if let Some(ep) = endpoint {
+            for header in &ep.custom_headers {
+                header_rows.push(Self::create_header_row(
+                    Some(&header.name),
+                    Some(&header.value),
+                    font_family,
+                    &text_colors,
+                    ctx,
+                ));
+            }
+        }
+
         ctx.subscribe_to_view(&endpoint_name_editor, |me, _, event, ctx| {
             me.handle_endpoint_name_event(event, ctx);
         });
@@ -196,6 +221,16 @@ impl CustomEndpointModal {
                 me.handle_model_editor_event(&editor, event, ctx);
             });
         }
+        for row in &header_rows {
+            let name_editor = row.name_editor.clone();
+            ctx.subscribe_to_view(&name_editor, |me, editor, event, ctx| {
+                me.handle_header_editor_event(&editor, event, ctx);
+            });
+            let value_editor = row.value_editor.clone();
+            ctx.subscribe_to_view(&value_editor, |me, editor, event, ctx| {
+                me.handle_header_editor_event(&editor, event, ctx);
+            });
+        }
         let remove_endpoint_button = ctx.add_typed_action_view(|_| {
             ActionButton::new("Remove", DangerSecondaryTheme)
                 .with_icon(Icon::Trash)
@@ -209,9 +244,11 @@ impl CustomEndpointModal {
             endpoint_url_editor,
             api_key_editor,
             model_rows,
+            header_rows,
             cancel_button_mouse_state: Default::default(),
             save_button_mouse_state: Default::default(),
             add_model_button_mouse_state: Default::default(),
+            add_header_button_mouse_state: Default::default(),
             remove_endpoint_button,
             editing_index,
             url_has_error,
@@ -274,6 +311,60 @@ impl CustomEndpointModal {
         }
     }
 
+    fn create_header_row(
+        name: Option<&str>,
+        value: Option<&str>,
+        font_family: FamilyId,
+        text_colors: &crate::editor::TextColors,
+        ctx: &mut ViewContext<Self>,
+    ) -> HeaderRow {
+        let tc = text_colors.clone();
+        let name_editor = ctx.add_typed_action_view(move |ctx| {
+            let options = SingleLineEditorOptions {
+                text: TextOptions {
+                    font_family_override: Some(font_family),
+                    text_colors_override: Some(tc.clone()),
+                    ..Default::default()
+                },
+                propagate_and_no_op_vertical_navigation_keys:
+                    PropagateAndNoOpNavigationKeys::Always,
+                ..Default::default()
+            };
+            let mut editor = EditorView::single_line(options, ctx);
+            editor.set_placeholder_text("e.g., User-Agent", ctx);
+            if let Some(n) = name {
+                editor.set_buffer_text(n, ctx);
+            }
+            editor
+        });
+
+        let tc = text_colors.clone();
+        let value_editor = ctx.add_typed_action_view(move |ctx| {
+            let options = SingleLineEditorOptions {
+                text: TextOptions {
+                    font_family_override: Some(font_family),
+                    text_colors_override: Some(tc.clone()),
+                    ..Default::default()
+                },
+                propagate_and_no_op_vertical_navigation_keys:
+                    PropagateAndNoOpNavigationKeys::Always,
+                ..Default::default()
+            };
+            let mut editor = EditorView::single_line(options, ctx);
+            editor.set_placeholder_text("e.g., claude-code/2.1.150", ctx);
+            if let Some(v) = value {
+                editor.set_buffer_text(v, ctx);
+            }
+            editor
+        });
+
+        HeaderRow {
+            name_editor,
+            value_editor,
+            remove_mouse_state: Default::default(),
+        }
+    }
+
     pub fn prefill(
         &mut self,
         endpoint: Option<&CustomEndpoint>,
@@ -329,6 +420,29 @@ impl CustomEndpointModal {
                 me.handle_model_editor_event(&editor, event, ctx);
             });
         }
+        // Rebuild header rows
+        self.header_rows.clear();
+        if let Some(ep) = endpoint {
+            for header in &ep.custom_headers {
+                self.header_rows.push(Self::create_header_row(
+                    Some(&header.name),
+                    Some(&header.value),
+                    font_family,
+                    &text_colors,
+                    ctx,
+                ));
+            }
+        }
+        for row in &self.header_rows {
+            let name_editor = row.name_editor.clone();
+            ctx.subscribe_to_view(&name_editor, |me, editor, event, ctx| {
+                me.handle_header_editor_event(&editor, event, ctx);
+            });
+            let value_editor = row.value_editor.clone();
+            ctx.subscribe_to_view(&value_editor, |me, editor, event, ctx| {
+                me.handle_header_editor_event(&editor, event, ctx);
+            });
+        }
     }
 
     pub fn on_open(&mut self, ctx: &mut ViewContext<Self>) {
@@ -351,6 +465,14 @@ impl CustomEndpointModal {
                 editor.clear_buffer_and_reset_undo_stack(ctx);
             });
             row.alias_editor.update(ctx, |editor, ctx| {
+                editor.clear_buffer_and_reset_undo_stack(ctx);
+            });
+        }
+        for row in &self.header_rows {
+            row.name_editor.update(ctx, |editor, ctx| {
+                editor.clear_buffer_and_reset_undo_stack(ctx);
+            });
+            row.value_editor.update(ctx, |editor, ctx| {
                 editor.clear_buffer_and_reset_undo_stack(ctx);
             });
         }
@@ -379,6 +501,16 @@ impl CustomEndpointModal {
             })
             .filter(|(name, _, _)| !name.trim().is_empty())
             .collect();
+        let custom_headers: Vec<(String, String)> = self
+            .header_rows
+            .iter()
+            .map(|row| {
+                let name = row.name_editor.as_ref(ctx).buffer_text(ctx);
+                let value = row.value_editor.as_ref(ctx).buffer_text(ctx);
+                (name, value)
+            })
+            .filter(|(name, _)| !name.trim().is_empty())
+            .collect();
         if let Some(index) = self.editing_index {
             ctx.emit(CustomEndpointModalEvent::SaveEndpoint {
                 index,
@@ -386,6 +518,7 @@ impl CustomEndpointModal {
                 url,
                 api_key,
                 models,
+                custom_headers,
             });
         } else {
             ctx.emit(CustomEndpointModalEvent::AddEndpoint {
@@ -393,6 +526,7 @@ impl CustomEndpointModal {
                 url,
                 api_key,
                 models,
+                custom_headers,
             });
         }
     }
@@ -425,6 +559,29 @@ impl CustomEndpointModal {
         }
     }
 
+    fn add_header(&mut self, ctx: &mut ViewContext<Self>) {
+        let font_family = Appearance::as_ref(ctx).ui_font_family();
+        let text_colors = crate::settings_view::editor_text_colors(Appearance::as_ref(ctx));
+        let row = Self::create_header_row(None, None, font_family, &text_colors, ctx);
+        let name_editor = row.name_editor.clone();
+        ctx.subscribe_to_view(&name_editor, |me, editor, event, ctx| {
+            me.handle_header_editor_event(&editor, event, ctx);
+        });
+        let value_editor = row.value_editor.clone();
+        ctx.subscribe_to_view(&value_editor, |me, editor, event, ctx| {
+            me.handle_header_editor_event(&editor, event, ctx);
+        });
+        self.header_rows.push(row);
+        ctx.notify();
+    }
+
+    fn remove_header(&mut self, index: usize, ctx: &mut ViewContext<Self>) {
+        if index < self.header_rows.len() {
+            let _row = self.header_rows.remove(index);
+            ctx.notify();
+        }
+    }
+
     fn is_valid(&self, app: &AppContext) -> bool {
         let name = self.endpoint_name_editor.as_ref(app).buffer_text(app);
         let url = self.endpoint_url_editor.as_ref(app).buffer_text(app);
@@ -449,6 +606,10 @@ impl CustomEndpointModal {
             editors.push(&row.name_editor);
             editors.push(&row.alias_editor);
         }
+        for row in &self.header_rows {
+            editors.push(&row.name_editor);
+            editors.push(&row.value_editor);
+        }
         if let Some(pos) = editors.iter().position(|e| *e == current) {
             let next = (pos + 1) % editors.len();
             ctx.focus(editors[next]);
@@ -464,6 +625,10 @@ impl CustomEndpointModal {
         for row in &self.model_rows {
             editors.push(&row.name_editor);
             editors.push(&row.alias_editor);
+        }
+        for row in &self.header_rows {
+            editors.push(&row.name_editor);
+            editors.push(&row.value_editor);
         }
         if let Some(pos) = editors.iter().position(|e| *e == current) {
             let prev = if pos == 0 { editors.len() - 1 } else { pos - 1 };
@@ -555,6 +720,29 @@ impl CustomEndpointModal {
     }
 
     fn handle_model_editor_event(
+        &mut self,
+        editor: &ViewHandle<EditorView>,
+        event: &EditorEvent,
+        ctx: &mut ViewContext<Self>,
+    ) {
+        match event {
+            EditorEvent::Navigate(NavigationKey::Tab) | EditorEvent::Enter => {
+                self.focus_next_editor(editor, ctx);
+            }
+            EditorEvent::Navigate(NavigationKey::ShiftTab) => {
+                self.focus_prev_editor(editor, ctx);
+            }
+            EditorEvent::Escape => {
+                self.cancel(ctx);
+            }
+            EditorEvent::Edited(_) => {
+                ctx.notify();
+            }
+            _ => {}
+        }
+    }
+
+    fn handle_header_editor_event(
         &mut self,
         editor: &ViewHandle<EditorView>,
         event: &EditorEvent,
@@ -801,6 +989,114 @@ impl View for CustomEndpointModal {
             .finish(),
         );
 
+        // Custom headers section
+        column.add_child(
+            Container::new(label("Custom headers (optional)"))
+                .with_margin_bottom(4.)
+                .finish(),
+        );
+
+        if !self.header_rows.is_empty() {
+            let has_remove_header_button = true;
+            let mut header_labels = Flex::row()
+                .with_main_axis_size(MainAxisSize::Max)
+                .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                .with_spacing(MODEL_ROW_SPACING)
+                .with_child(
+                    ConstrainedBox::new(label("Header name"))
+                        .with_width(MODEL_INPUT_WIDTH)
+                        .finish(),
+                )
+                .with_child(
+                    ConstrainedBox::new(label("Header value"))
+                        .with_width(MODEL_INPUT_WIDTH)
+                        .finish(),
+                );
+            if has_remove_header_button {
+                header_labels.add_child(
+                    ConstrainedBox::new(Empty::new().finish())
+                        .with_width(REMOVE_MODEL_BUTTON_COL_WIDTH)
+                        .finish(),
+                );
+            }
+            column.add_child(
+                Container::new(header_labels.finish())
+                    .with_margin_bottom(4.)
+                    .finish(),
+            );
+
+            for (i, row) in self.header_rows.iter().enumerate() {
+                let name_input = appearance
+                    .ui_builder()
+                    .text_input(row.name_editor.clone())
+                    .with_style(UiComponentStyles {
+                        width: Some(MODEL_INPUT_WIDTH),
+                        ..Default::default()
+                    })
+                    .build()
+                    .finish();
+
+                let value_input = appearance
+                    .ui_builder()
+                    .text_input(row.value_editor.clone())
+                    .with_style(UiComponentStyles {
+                        width: Some(MODEL_INPUT_WIDTH),
+                        ..Default::default()
+                    })
+                    .build()
+                    .finish();
+
+                let remove_button = appearance
+                    .ui_builder()
+                    .close_button(20., row.remove_mouse_state.clone())
+                    .build()
+                    .on_click(move |ctx, _, _| {
+                        ctx.dispatch_typed_action(CustomEndpointModalAction::RemoveHeader(i));
+                    })
+                    .finish();
+
+                let header_row = Flex::row()
+                    .with_main_axis_size(MainAxisSize::Max)
+                    .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                    .with_spacing(MODEL_ROW_SPACING)
+                    .with_child(name_input)
+                    .with_child(value_input)
+                    .with_child(
+                        ConstrainedBox::new(remove_button)
+                            .with_width(REMOVE_MODEL_BUTTON_COL_WIDTH)
+                            .finish(),
+                    )
+                    .finish();
+
+                column.add_child(Container::new(header_row).with_margin_bottom(12.).finish());
+            }
+        }
+
+        // + Add header button
+        column.add_child(
+            Container::new(
+                appearance
+                    .ui_builder()
+                    .button(
+                        ButtonVariant::Secondary,
+                        self.add_header_button_mouse_state.clone(),
+                    )
+                    .with_text_label("+ Add header".to_string())
+                    .with_style(UiComponentStyles {
+                        font_size: Some(14.),
+                        padding: Some(Coords::uniform(6.).left(8.).right(8.)),
+                        ..Default::default()
+                    })
+                    .build()
+                    .on_click(move |ctx, _, _| {
+                        ctx.dispatch_typed_action(CustomEndpointModalAction::AddHeader);
+                    })
+                    .finish(),
+            )
+            .with_margin_bottom(24.)
+            .finish(),
+        );
+
         // Bottom buttons row
         let mut buttons_row = Flex::row()
             .with_main_axis_size(MainAxisSize::Max)
@@ -935,6 +1231,8 @@ impl TypedActionView for CustomEndpointModal {
             CustomEndpointModalAction::Save => self.save(ctx),
             CustomEndpointModalAction::AddModel => self.add_model(ctx),
             CustomEndpointModalAction::RemoveModel(index) => self.remove_model(*index, ctx),
+            CustomEndpointModalAction::AddHeader => self.add_header(ctx),
+            CustomEndpointModalAction::RemoveHeader(index) => self.remove_header(*index, ctx),
             CustomEndpointModalAction::RemoveEndpoint => {
                 if let Some(index) = self.editing_index {
                     ctx.emit(CustomEndpointModalEvent::RemoveEndpoint { index });

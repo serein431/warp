@@ -1,4 +1,5 @@
 use pathfinder_geometry::vector::vec2f;
+use rust_i18n::t;
 use warp_core::ui::color::coloru_with_opacity;
 use warp_core::ui::theme::Fill;
 use warpui::elements::{
@@ -105,7 +106,7 @@ impl View for RewindConfirmationDialog {
         let rewind_button_label = Flex::row()
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_child(
-                Text::new_inline("Rewind", appearance.ui_font_family(), 14.)
+                Text::new_inline(t!("dialogs.rewind"), appearance.ui_font_family(), 14.)
                     .with_color(text_color)
                     .finish(),
             )
@@ -159,7 +160,7 @@ impl View for RewindConfirmationDialog {
                 } else {
                     cancel_text_color
                 };
-                Text::new_inline("Cancel", appearance.ui_font_family(), 14.)
+                Text::new_inline(t!("dialogs.cancel"), appearance.ui_font_family(), 14.)
                     .with_color(color.into_solid())
                     .finish()
             })
@@ -185,23 +186,16 @@ impl View for RewindConfirmationDialog {
                 .finish(),
             )
             .with_child(
-                Text::new_inline(
-                    "Rewinding does not affect files edited manually or via shell commands.",
-                    appearance.ui_font_family(),
-                    12.,
-                )
-                .with_color(info_color.into_solid())
-                .finish(),
+                Text::new_inline(t!("dialogs.rewind_info"), appearance.ui_font_family(), 12.)
+                    .with_color(info_color.into_solid())
+                    .finish(),
             )
             .finish();
 
         let dialog = Container::new(
             Dialog::new(
-                "Rewind".into(),
-                Some(
-                    "Are you sure you want to rewind? This will restore your code and conversation to before this point, and cancel any commands the agent is currently running. A copy of the original conversation will be saved in your conversation history."
-                        .into(),
-                ),
+                t!("dialogs.rewind").to_string(),
+                Some(t!("dialogs.rewind_desc").to_string()),
                 UiComponentStyles {
                     width: Some(DIALOG_WIDTH),
                     padding: Some(Coords::uniform(24.)),

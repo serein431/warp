@@ -125,11 +125,11 @@ pub enum NewSessionMenuItem {
     CreateNewTabGroup,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 pub struct PaneNameMenuTarget {
     pub locator: PaneViewLocator,
-    pub rename_label: &'static str,
-    pub reset_label: &'static str,
+    pub rename_label: String,
+    pub reset_label: String,
 }
 
 /// TabData struct holds the state of the given tab. It includes the pane group and mouse states
@@ -206,7 +206,7 @@ impl TabData {
         for section_items in [
             self.tab_group_menu_items(index, tab_groups),
             self.session_sharing_menu_items(index, ctx),
-            self.copy_metadata_menu_items(pane_name_target, ctx),
+            self.copy_metadata_menu_items(pane_name_target.clone(), ctx),
             self.modify_tab_menu_items(index, tabs_len, pane_name_target, ctx),
             self.close_tab_menu_items(index, tabs_len, ctx),
             Self::save_config_menu_items(index),

@@ -1,4 +1,5 @@
 use ordered_float::OrderedFloat;
+use rust_i18n::t;
 use warpui::elements::Container;
 use warpui::{AppContext, Element, SingletonEntity};
 
@@ -102,17 +103,19 @@ impl crate::search::item::SearchItem for SearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!(
-            "Selected {}. {}.",
-            self.navigation_data().prompt(),
-            self.navigation_data()
+        t!(
+            "search.selected_session",
+            prompt = self.navigation_data().prompt(),
+            context = self
+                .navigation_data()
                 .command_context()
                 .a11y_description()
                 .unwrap_or_default()
         )
+        .to_string()
     }
 
     fn accessibility_help_message(&self) -> Option<String> {
-        Some("Press enter to navigate to this session.".into())
+        Some(t!("search.navigate_to_session").to_string())
     }
 }

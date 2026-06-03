@@ -1,5 +1,6 @@
 use std::rc::Rc;
 
+use rust_i18n::t;
 use strum::IntoEnumIterator;
 use strum_macros::{EnumIter, IntoStaticStr};
 use warp_core::features::FeatureFlag;
@@ -49,14 +50,30 @@ const SECTION_FONT_SIZE: f32 = 16.;
 const SPAN_FONT_SIZE: f32 = 16.;
 const VARIANT_FONT_SIZE: f32 = 13.;
 
-const CANCEL_BUTTON_LABEL: &str = "Close";
-const NEW_ENUM_SPAN: &str = "New enum";
-const EXISTING_ENUM_SPAN: &str = "Edit enum";
-const NAME_PLACEHOLDER_TEXT: &str = "Name";
-const CREATE_BUTTON_LABEL: &str = "Create";
-const SAVE_BUTTON_LABEL: &str = "Save";
-const VARIANT_PLACEHOLDER_TEXT: &str = "Variant";
-const STATIC_LABEL_TEXT: &str = "Variants";
+fn cancel_button_label() -> String {
+    t!("drive.close").to_string()
+}
+fn new_enum_span() -> String {
+    t!("drive.new_enum").to_string()
+}
+fn existing_enum_span() -> String {
+    t!("drive.edit_enum").to_string()
+}
+fn name_placeholder_text() -> String {
+    t!("drive.name").to_string()
+}
+fn create_button_label() -> String {
+    t!("drive.create").to_string()
+}
+fn save_button_label() -> String {
+    t!("drive.save").to_string()
+}
+fn variant_placeholder_text() -> String {
+    t!("drive.variant").to_string()
+}
+fn static_label_text() -> String {
+    t!("drive.variants").to_string()
+}
 const DYNAMIC_PLACEHOLDER_TEXT: &str =
     "# Enter a shell command that generates variants, delimited by newlines.\n\ngit branch -a";
 
@@ -162,7 +179,7 @@ impl EnumCreationDialog {
                 };
 
                 let mut editor = EditorView::single_line(options, ctx);
-                editor.set_placeholder_text(NAME_PLACEHOLDER_TEXT, ctx);
+                editor.set_placeholder_text(&name_placeholder_text(), ctx);
                 editor
             })
         };
@@ -548,7 +565,7 @@ impl EnumCreationDialog {
                 },
                 ctx,
             );
-            editor.set_placeholder_text(VARIANT_PLACEHOLDER_TEXT, ctx);
+            editor.set_placeholder_text(&variant_placeholder_text(), ctx);
             editor
         });
 
@@ -627,8 +644,8 @@ impl EnumCreationDialog {
 
     fn render_dialog_header(&self, appearance: &Appearance) -> Box<dyn Element> {
         let text = match self.sync_id {
-            Some(_) => EXISTING_ENUM_SPAN,
-            None => NEW_ENUM_SPAN,
+            Some(_) => existing_enum_span(),
+            None => new_enum_span(),
         };
 
         appearance
@@ -820,7 +837,7 @@ impl EnumCreationDialog {
                 1.,
                 appearance
                     .ui_builder()
-                    .span(STATIC_LABEL_TEXT.to_string())
+                    .span(static_label_text())
                     .with_style(UiComponentStyles {
                         font_size: Some(SECTION_FONT_SIZE),
                         ..Default::default()
@@ -861,8 +878,8 @@ impl EnumCreationDialog {
     fn render_footer_buttons(&self, appearance: &Appearance, app: &AppContext) -> Box<dyn Element> {
         let disable_save = self.should_disable_save(app);
         let save_button_label = match self.sync_id {
-            None => CREATE_BUTTON_LABEL,
-            Some(_) => SAVE_BUTTON_LABEL,
+            None => create_button_label(),
+            Some(_) => save_button_label(),
         };
 
         Flex::row()
@@ -876,7 +893,7 @@ impl EnumCreationDialog {
                                 .cancel_button_mouse_state_handle
                                 .clone(),
                             EnumCreationDialogAction::Close,
-                            CANCEL_BUTTON_LABEL,
+                            &cancel_button_label(),
                             false,
                             false,
                         ),
@@ -895,7 +912,7 @@ impl EnumCreationDialog {
                             .save_button_mouse_state_handle
                             .clone(),
                         EnumCreationDialogAction::SaveEnum,
-                        save_button_label,
+                        &save_button_label,
                         true,
                         disable_save,
                     ),

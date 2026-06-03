@@ -16,6 +16,7 @@ use itertools::Itertools;
 use markdown_parser::{FormattedText, FormattedTextInline, TableAlignment};
 use pathfinder_color::ColorU;
 use pathfinder_geometry::vector::vec2f;
+use rust_i18n::t;
 use warp_core::channel::ChannelState;
 use warp_core::features::FeatureFlag;
 use warp_core::ui::appearance::Appearance;
@@ -102,43 +103,111 @@ use crate::workspaces::workspace::CustomerType;
 
 pub const STATUS_ICON_SIZE_DELTA: f32 = 4.;
 pub const STATUS_FOOTER_VERTICAL_PADDING: f32 = 4.;
-pub const WAITING_FOR_USER_INPUT_MESSAGE: &str = "Agent waiting for instructions...";
+
+pub fn waiting_for_user_input_message() -> String {
+    t!("ai_agent.agent_waiting").to_string()
+}
+
 const IMAGE_SOURCE_LINK_LINE_INDEX: usize = 1;
 
-const ERROR_APOLOGY_TEXT: &str = "I'm sorry, I couldn't complete that request.";
-const INTERNAL_WARP_ERROR: &str = "Internal Warp error.";
+fn error_apology_text() -> String {
+    t!("ai_agent.error_apology").to_string()
+}
 
-pub const LOAD_OUTPUT_MESSAGE: &str = "Warping...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_ADJUSTING: &str = "Adjusting tasks...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_PASSIVE_CODE_GEN: &str = "Generating fix...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_CREATING_DIFF: &str = "Creating diff...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_PREPARING_QUESTION: &str = "Preparing question...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_GENERATING_PLAN: &str = "Generating plan...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_UPDATING_PLAN: &str = "Updating plan...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_SUMMARIZING_CONVERSATION: &str = "Summarizing conversation...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_SUMMARIZING_TOOL_CALL_RESULT: &str =
-    "Summarizing command output...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_SEARCH_CODEBASE: &str = "Searching codebase...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_READING_FILES: &str = "Reading files...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_GREP: &str = "Grepping...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_FILE_GLOB: &str = "Finding files...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_RUNNING_COMMAND: &str = "Executing command...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_WRITING_TO_COMMAND: &str = "Writing command input...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_WAITING_FOR_COMMAND_COMPLETION: &str =
-    "Waiting for command to exit...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_WEB_SEARCH: &str = "Searching the web...";
-pub const LOAD_OUTPUT_MESSAGE_FOR_FETCHING_REVIEW_COMMENTS: &str = "Fetching PR comments...";
+fn internal_warp_error() -> String {
+    t!("ai_agent.internal_error").to_string()
+}
+
+pub fn load_output_message() -> String {
+    t!("ai_agent.warping").to_string()
+}
+
+pub fn load_output_message_for_adjusting() -> String {
+    t!("ai_agent.adjusting_tasks").to_string()
+}
+
+pub fn load_output_message_for_passive_code_gen() -> String {
+    t!("ai_agent.generating_fix").to_string()
+}
+
+pub fn load_output_message_for_creating_diff() -> String {
+    t!("ai_agent.creating_diff").to_string()
+}
+
+pub fn load_output_message_for_preparing_question() -> String {
+    t!("ai_agent.preparing_question").to_string()
+}
+
+pub fn load_output_message_for_generating_plan() -> String {
+    t!("ai_agent.generating_plan").to_string()
+}
+
+pub fn load_output_message_for_updating_plan() -> String {
+    t!("ai_agent.updating_plan").to_string()
+}
+
+pub fn load_output_message_for_summarizing_conversation() -> String {
+    t!("ai_agent.summarizing_conversation").to_string()
+}
+
+pub fn load_output_message_for_summarizing_tool_call_result() -> String {
+    t!("ai_agent.summarizing_command_output").to_string()
+}
+
+pub fn load_output_message_for_search_codebase() -> String {
+    t!("ai_agent.searching_codebase").to_string()
+}
+
+pub fn load_output_message_for_reading_files() -> String {
+    t!("ai_agent.reading_files").to_string()
+}
+
+pub fn load_output_message_for_grep() -> String {
+    t!("ai_agent.grepping").to_string()
+}
+
+pub fn load_output_message_for_file_glob() -> String {
+    t!("ai_agent.finding_files").to_string()
+}
+
+pub fn load_output_message_for_running_command() -> String {
+    t!("ai_agent.executing_command").to_string()
+}
+
+pub fn load_output_message_for_writing_to_command() -> String {
+    t!("ai_agent.writing_command_input").to_string()
+}
+
+pub fn load_output_message_for_waiting_for_command_completion() -> String {
+    t!("ai_agent.waiting_command_exit").to_string()
+}
+
+pub fn load_output_message_for_web_search() -> String {
+    t!("ai_agent.searching_web").to_string()
+}
+
+pub fn load_output_message_for_fetching_review_comments() -> String {
+    t!("ai_agent.fetching_pr_comments").to_string()
+}
 
 #[cfg(feature = "local_fs")]
 pub(crate) type ResolvedBlocklistImageSources = HashMap<String, Option<AssetSource>>;
 
-pub const BLOCKED_ACTION_MESSAGE_FOR_WRITE_TO_LONG_RUNNING_SHELL_COMMAND: &str =
-    "Can I write the following to this running command?";
-pub const BLOCKED_ACTION_MESSAGE_FOR_READING_FILES: &str = "Grant access to the following files?";
-pub const BLOCKED_ACTION_MESSAGE_FOR_SEARCHING_CODEBASE: &str =
-    "Grant access to the following repository?";
-pub const BLOCKED_ACTION_MESSAGE_FOR_GREP_OR_FILE_GLOB: &str =
-    "OK if I search the files in this directory?";
+pub fn blocked_action_message_for_write_to_long_running_shell_command() -> String {
+    t!("ai_agent.permission_write_command").to_string()
+}
+
+pub fn blocked_action_message_for_reading_files() -> String {
+    t!("ai_agent.permission_file_access").to_string()
+}
+
+pub fn blocked_action_message_for_searching_codebase() -> String {
+    t!("ai_agent.permission_repo_access").to_string()
+}
+
+pub fn blocked_action_message_for_grep_or_file_glob() -> String {
+    t!("ai_agent.permission_search_files").to_string()
+}
 
 const BLOCKLIST_VISUAL_SECTION_HEIGHT_LINE_MULTIPLIER: f32 = 10.0;
 const INLINE_IMAGE_HEIGHT: f32 = 164.;
@@ -290,10 +359,10 @@ pub fn render_warping_indicator<V: View>(
         // Choose the appropriate message based on summarization type
         let base_message = match summarization_type {
             SummarizationType::ConversationSummary => {
-                LOAD_OUTPUT_MESSAGE_FOR_SUMMARIZING_CONVERSATION
+                load_output_message_for_summarizing_conversation()
             }
             SummarizationType::ToolCallResultSummary => {
-                LOAD_OUTPUT_MESSAGE_FOR_SUMMARIZING_TOOL_CALL_RESULT
+                load_output_message_for_summarizing_tool_call_result()
             }
         };
 
@@ -309,31 +378,31 @@ pub fn render_warping_indicator<V: View>(
             // Move the timer / token text outside of the base message, we don't want it to shimmer
             // since that would cause the animation to reset every time the tokens or time changes.
             non_shimmering_text = Some(timer_text.to_string());
-            base_message.into()
+            base_message
         } else {
-            base_message.to_string()
+            base_message
         }
     } else if props.model.contains_update_document_action(app) {
-        LOAD_OUTPUT_MESSAGE_FOR_UPDATING_PLAN.to_string()
+        load_output_message_for_updating_plan()
     } else if props.model.contains_create_document_action(app) {
-        LOAD_OUTPUT_MESSAGE_FOR_GENERATING_PLAN.to_string()
+        load_output_message_for_generating_plan()
     } else if props.model.request_type(app).is_passive_code_diff() {
-        LOAD_OUTPUT_MESSAGE_FOR_PASSIVE_CODE_GEN.to_string()
+        load_output_message_for_passive_code_gen()
     } else if is_last_message_requesting_file_edits {
-        LOAD_OUTPUT_MESSAGE_FOR_CREATING_DIFF.to_string()
+        load_output_message_for_creating_diff()
     } else if is_last_message_asking_user_question {
-        LOAD_OUTPUT_MESSAGE_FOR_PREPARING_QUESTION.to_string()
+        load_output_message_for_preparing_question()
     } else if is_searching_web {
-        LOAD_OUTPUT_MESSAGE_FOR_WEB_SEARCH.to_string()
+        load_output_message_for_web_search()
     } else if is_fetching_review_comments {
-        LOAD_OUTPUT_MESSAGE_FOR_FETCHING_REVIEW_COMMENTS.to_string()
+        load_output_message_for_fetching_review_comments()
     } else if is_interrupt_query_for_same_conversation
         && output_to_render
             .as_ref()
             .is_none_or(|output| output.get().messages.is_empty())
     {
         // Only "Adjusting..." if nothing from the current exchange has streamed yet.
-        LOAD_OUTPUT_MESSAGE_FOR_ADJUSTING.to_string()
+        load_output_message_for_adjusting()
     } else {
         match props
             .action_model
@@ -341,9 +410,9 @@ pub fn render_warping_indicator<V: View>(
             .map(|action| &action.action)
         {
             Some(AIAgentActionType::SearchCodebase(..)) => {
-                LOAD_OUTPUT_MESSAGE_FOR_SEARCH_CODEBASE.to_owned()
+                load_output_message_for_search_codebase()
             }
-            Some(AIAgentActionType::Grep { .. }) => LOAD_OUTPUT_MESSAGE_FOR_GREP.to_owned(),
+            Some(AIAgentActionType::Grep { .. }) => load_output_message_for_grep(),
             Some(AIAgentActionType::CallMCPTool { name, .. }) => {
                 format!("Calling \"{name}\" MCP tool...")
             }
@@ -351,11 +420,9 @@ pub fn render_warping_indicator<V: View>(
                 format!("Reading \"{name}\" MCP resource...")
             }
             Some(AIAgentActionType::FileGlob { .. })
-            | Some(AIAgentActionType::FileGlobV2 { .. }) => {
-                LOAD_OUTPUT_MESSAGE_FOR_FILE_GLOB.to_owned()
-            }
+            | Some(AIAgentActionType::FileGlobV2 { .. }) => load_output_message_for_file_glob(),
             Some(AIAgentActionType::WriteToLongRunningShellCommand { .. }) => {
-                LOAD_OUTPUT_MESSAGE_FOR_WRITING_TO_COMMAND.to_owned()
+                load_output_message_for_writing_to_command()
             }
             action => {
                 let active_block = props.terminal_model.block_list().active_block();
@@ -365,7 +432,7 @@ pub fn render_warping_indicator<V: View>(
                 {
                     if action.is_none() {
                         should_render_waiting_icon = true;
-                        WAITING_FOR_USER_INPUT_MESSAGE.to_owned()
+                        waiting_for_user_input_message()
                     } else {
                         // Choose the base message depending on whether the agent is waiting
                         // for the command to exit or polling at a fixed interval.
@@ -373,8 +440,8 @@ pub fn render_warping_indicator<V: View>(
                             Some(AIAgentActionType::ReadShellCommandOutput {
                                 delay: Some(ShellCommandDelay::OnCompletion),
                                 ..
-                            }) => LOAD_OUTPUT_MESSAGE_FOR_WAITING_FOR_COMMAND_COMPLETION,
-                            _ => LOAD_OUTPUT_MESSAGE_FOR_RUNNING_COMMAND,
+                            }) => load_output_message_for_waiting_for_command_completion(),
+                            _ => load_output_message_for_running_command(),
                         };
                         // Compute "Next check in {time}" for fixed-interval polls. Only
                         // `ReadShellCommandOutput { delay: Duration(_) }` has a meaningful
@@ -408,9 +475,9 @@ pub fn render_warping_indicator<V: View>(
                             // suffix is rendered as a separate non-shimmering element,
                             // matching the same pattern used by the summarization timer.
                             non_shimmering_text = Some(suffix);
-                            base.to_owned()
+                            base
                         } else {
-                            base.to_owned()
+                            base
                         }
                     }
                 } else {
@@ -436,9 +503,11 @@ pub fn render_warping_indicator<V: View>(
 
     if let Some(take_over_button_props) = props.take_over_lrc_control_button {
         has_buttons = true;
+        let take_over_label = t!("ai_agent.take_over");
+        let take_over_tooltip = t!("ai_agent.take_over_tooltip");
         buttons_row.add_child(render_switch_control_to_user_button(
-            "Take over",
-            "Take over control of the command",
+            &take_over_label,
+            &take_over_tooltip,
             take_over_button_props,
             appearance,
         ));
@@ -748,9 +817,9 @@ fn render_hide_responses_button(
 ) -> Box<dyn Element> {
     let theme = appearance.theme();
     let button_text = if should_hide_responses {
-        "Show responses"
+        t!("ai_agent.show_responses").to_string()
     } else {
-        "Hide responses"
+        t!("ai_agent.hide_responses").to_string()
     };
     let text = Container::new(
         Text::new(
@@ -764,9 +833,9 @@ fn render_hide_responses_button(
     .finish();
 
     let tooltip_text = if should_hide_responses {
-        "Show agent responses"
+        t!("ai_agent.show_agent_responses").to_string()
     } else {
-        "Hide agent responses"
+        t!("ai_agent.hide_agent_responses").to_string()
     };
 
     render_warping_indicator_button(
@@ -784,15 +853,15 @@ fn render_hide_responses_button(
 }
 
 pub fn render_switch_control_to_user_button(
-    text: &'static str,
-    tooltip: &'static str,
+    text: &str,
+    tooltip: &str,
     props: ButtonProps,
     appearance: &Appearance,
 ) -> Box<dyn Element> {
     let theme = appearance.theme();
     let text = Container::new(
         Text::new(
-            text,
+            text.to_string(),
             appearance.ui_font_family(),
             get_keybinding_font_size(appearance),
         )
@@ -830,7 +899,7 @@ fn render_stop_button(props: ButtonProps, appearance: &Appearance) -> Box<dyn El
         appearance,
         stop_icon,
         props.keystroke,
-        "Stop agent task".to_string(),
+        t!("ai_agent.stop_agent_task").to_string(),
         props.is_active,
         false,
         |ctx: &mut EventContext<'_>| {
@@ -2148,7 +2217,7 @@ fn render_mermaid_diagram_section<A: Action>(
         .finish();
 
     render_visual_card(
-        "Mermaid diagram".to_string(),
+        t!("ai_agent.mermaid_diagram").to_string(),
         Icon::Dataflow,
         Container::new(mermaid_canvas)
             .with_background(theme.background())
@@ -2986,12 +3055,13 @@ pub struct FailedOutputProps<'a> {
 pub fn render_failed_output(props: FailedOutputProps, app: &AppContext) -> Box<dyn Element> {
     let appearance = Appearance::as_ref(app);
 
+    let apology = error_apology_text();
     let error_text = match props.error {
         RenderableAIError::QuotaLimit {
             user_display_message,
         } => {
             if let Some(message) = user_display_message {
-                format!("{ERROR_APOLOGY_TEXT}\n\n{message}")
+                format!("{apology}\n\n{message}")
             } else {
                 let ai_request_usage_model = AIRequestUsageModel::as_ref(app);
                 let formatted_next_refresh_time = ai_request_usage_model
@@ -3000,7 +3070,7 @@ pub fn render_failed_output(props: FailedOutputProps, app: &AppContext) -> Box<d
                     .to_string();
 
                 format!(
-                    "{ERROR_APOLOGY_TEXT}\n\nYou've reached your credit limit. Your credit limit resets on {formatted_next_refresh_time}.",
+                    "{apology}\n\nYou've reached your credit limit. Your credit limit resets on {formatted_next_refresh_time}.",
                 )
             }
         }
@@ -3008,7 +3078,8 @@ pub fn render_failed_output(props: FailedOutputProps, app: &AppContext) -> Box<d
             "Warp is currently overloaded. Please try again later.".to_string()
         }
         RenderableAIError::InternalWarpError => {
-            format!("{ERROR_APOLOGY_TEXT}\n\n{INTERNAL_WARP_ERROR}")
+            let warp_error = internal_warp_error();
+            format!("{apology}\n\n{warp_error}")
         }
         RenderableAIError::Other {
             error_message,
@@ -3024,7 +3095,7 @@ pub fn render_failed_output(props: FailedOutputProps, app: &AppContext) -> Box<d
                     format!("{error_message}\n\nAttempting to resume conversation...")
                 }
             } else {
-                format!("{ERROR_APOLOGY_TEXT}\n\n{error_message}")
+                format!("{apology}\n\n{error_message}")
             }
         }
         RenderableAIError::InvalidApiKey {
@@ -3052,7 +3123,7 @@ pub fn render_failed_output(props: FailedOutputProps, app: &AppContext) -> Box<d
             }
             // Fallback for contexts that don't have the stateful view (e.g. CLI subagent)
             format!(
-                "{ERROR_APOLOGY_TEXT}\n\nAWS credentials expired or missing for {model_name}. \
+                "{apology}\n\nAWS credentials expired or missing for {model_name}. \
                  Please refresh your AWS credentials."
             )
         }

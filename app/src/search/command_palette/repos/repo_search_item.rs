@@ -3,6 +3,7 @@ use std::path::Path;
 use ai::workspace::WorkspaceMetadata;
 use fuzzy_match::FuzzyMatchResult;
 use ordered_float::OrderedFloat;
+use rust_i18n::t;
 use warp_core::ui::theme::Fill;
 use warpui::elements::{Align, ConstrainedBox, Flex, Highlight, ParentElement, Shrinkable, Text};
 use warpui::fonts::{Properties, Weight};
@@ -135,6 +136,10 @@ impl SearchItem for RepoSearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Repo: {}", self.metadata.path.display())
+        t!(
+            "search.repo_label",
+            path = self.metadata.path.display().to_string()
+        )
+        .to_string()
     }
 }

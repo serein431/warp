@@ -1,6 +1,7 @@
 use std::borrow::Cow;
 use std::fmt;
 
+use rust_i18n::t;
 use warpui::Action;
 
 use crate::server::telemetry::AddTabWithShellSource;
@@ -83,12 +84,20 @@ impl NewSessionOption {
 impl NewSessionOption {
     pub(super) fn new(id: NewSessionOptionId, config: NewSessionConfig) -> Self {
         let description = match &config {
-            NewSessionConfig::NewTab(shell) => format!("Create New Tab: {}", shell.short_name()),
+            NewSessionConfig::NewTab(shell) => {
+                format!("{}: {}", t!("search.create_new_tab"), shell.short_name())
+            }
             NewSessionConfig::NewWindow(shell) => {
-                format!("Create New Window: {}", shell.short_name())
+                format!("{}: {}", t!("search.create_new_window"), shell.short_name())
             }
             NewSessionConfig::Split(direction, shell) => {
-                format!("Split Pane {direction}: {}", shell.short_name())
+                let direction_label = match direction {
+                    Direction::Down => t!("search.split_pane_down").to_string(),
+                    Direction::Right => t!("search.split_pane_right").to_string(),
+                    Direction::Up => t!("search.split_pane_up").to_string(),
+                    Direction::Left => t!("search.split_pane_left").to_string(),
+                };
+                format!("{direction_label}: {}", shell.short_name())
             }
         };
         Self {

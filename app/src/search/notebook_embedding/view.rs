@@ -3,6 +3,7 @@ use std::ops::Range;
 
 use itertools::Itertools;
 use lazy_static::lazy_static;
+use rust_i18n::t;
 use warpui::elements::{
     Align, ConstrainedBox, Container, CornerRadius, Dismiss, Empty, Fill, Flex, ParentElement,
     Radius, SavePosition, ScrollStateHandle, Scrollable, ScrollableElement, Shrinkable,
@@ -23,7 +24,9 @@ use crate::search::notebook_embedding::workflows::CloudWorkflowsDataSource;
 use crate::search::result_renderer::{QueryResultRenderer, QueryResultRendererStyles};
 use crate::search::search_bar::{SearchBar, SearchBarEvent, SearchBarState, SearchResultOrdering};
 
-const DEFAULT_PLACEHOLDER_TEXT: &str = "Search for a reference";
+fn default_placeholder_text() -> String {
+    t!("search.search_reference").to_string()
+}
 
 lazy_static! {
     static ref QUERY_RESULT_RENDERER_STYLES: QueryResultRendererStyles =
@@ -83,7 +86,7 @@ impl EmbeddingSearchMenu {
             SearchBar::new(
                 mixer.clone(),
                 search_bar_state.clone(),
-                DEFAULT_PLACEHOLDER_TEXT,
+                default_placeholder_text(),
                 |result_index, result| {
                     QueryResultRenderer::new(
                         result,
@@ -200,7 +203,7 @@ impl EmbeddingSearchMenu {
                 // There are no results to display, so notify the user of that fact.
                 let text = appearance
                     .ui_builder()
-                    .span("No results found.")
+                    .span(t!("search.no_results_found"))
                     .with_style(UiComponentStyles {
                         font_size: Some(appearance.monospace_font_size()),
                         font_family_id: Some(appearance.ui_font_family()),

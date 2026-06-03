@@ -1,6 +1,8 @@
 // Suppress warnings about rustdoc style.
 #![allow(clippy::doc_lazy_continuation)]
 
+rust_i18n::i18n!("locales", fallback = "en");
+
 mod ai;
 mod alloc;
 mod antivirus;
@@ -181,7 +183,6 @@ use crate::uri::web_intent_parser::maybe_rewrite_web_url_to_intent;
 pub mod workflows;
 pub mod workspace;
 
-use std::borrow::Cow;
 use std::collections::HashSet;
 use std::ops::Deref;
 #[cfg(feature = "local_fs")]

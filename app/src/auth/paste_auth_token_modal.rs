@@ -7,6 +7,7 @@
 //! `EditorView` for the text input, which the onboarding crate doesn't
 //! depend on.
 use pathfinder_color::ColorU;
+use rust_i18n::t;
 use ui_components::{button, Component as _, Options as _};
 use warp_core::ui::theme::color::internal_colors;
 use warpui::actions::StandardAction;
@@ -121,7 +122,7 @@ impl PasteAuthTokenModalView {
                 },
                 ctx,
             );
-            editor.set_placeholder_text("Enter auth token", ctx);
+            editor.set_placeholder_text(t!("auth.enter_auth_token").to_string(), ctx);
             editor
         });
 
@@ -239,7 +240,7 @@ impl View for PasteAuthTokenModalView {
         let ui_builder = appearance.ui_builder();
 
         let title = FormattedTextElement::from_str(
-            "Paste your auth token below",
+            t!("auth.paste_token_heading"),
             appearance.ui_font_family(),
             16.,
         )
@@ -266,7 +267,7 @@ impl View for PasteAuthTokenModalView {
 
         let subtitle_color = internal_colors::text_sub(theme, dialog_surface_solid);
         let subtitle = FormattedTextElement::from_str(
-            "Paste your auth token from the browser to get complete login.",
+            t!("auth.paste_token_subtitle"),
             appearance.ui_font_family(),
             14.,
         )
@@ -326,7 +327,7 @@ impl View for PasteAuthTokenModalView {
         let cancel_button = self.cancel_button.render(
             appearance,
             button::Params {
-                content: button::Content::Label("Cancel".into()),
+                content: button::Content::Label(t!("auth.cancel")),
                 theme: &button::themes::Naked,
                 options: button::Options {
                     on_click: Some(Box::new(|ctx, _app, _pos| {
@@ -341,7 +342,7 @@ impl View for PasteAuthTokenModalView {
         let continue_button = self.continue_button.render(
             appearance,
             button::Params {
-                content: button::Content::Label("Continue".into()),
+                content: button::Content::Label(t!("auth.continue_btn")),
                 theme: &button::themes::Primary,
                 options: button::Options {
                     keystroke: Some(enter),

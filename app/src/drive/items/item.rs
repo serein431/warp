@@ -1,5 +1,6 @@
 use pathfinder_geometry::rect::RectF;
 use pathfinder_geometry::vector::Vector2F;
+use rust_i18n::t;
 use warpui::elements::{
     AcceptedByDropTarget, Border, ChildAnchor, ConstrainedBox, Container, CornerRadius,
     CrossAxisAlignment, Draggable, DraggableState, DropShadow, Empty, Flex, Hoverable,
@@ -428,18 +429,21 @@ impl<'a> WarpDriveRow<'a> {
             .permissions()
             .owner;
 
-        let mut owner_label = "From ".to_string();
+        let mut owner_label = t!("drive.from_prefix").to_string();
         match owner {
             Owner::User { user_uid } => {
                 match UserProfiles::as_ref(app).displayable_identifier_for_uid(user_uid) {
                     Some(user) => owner_label.push_str(&user),
-                    None => owner_label.push_str("unknown user"),
+                    None => owner_label.push_str(&t!("drive.unknown_user").to_string()),
                 }
             }
             Owner::Team { team_uid, .. } => owner_label.push_str(
-                UserWorkspaces::as_ref(app)
+                &UserWorkspaces::as_ref(app)
                     .team_from_uid(team_uid)
-                    .map_or("unknown team", |team| &team.name),
+                    .map_or_else(
+                        || t!("drive.unknown_team").to_string(),
+                        |team| team.name.clone(),
+                    ),
             ),
         }
 

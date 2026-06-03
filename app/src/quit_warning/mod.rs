@@ -1,6 +1,7 @@
 use std::fmt::Write;
 
 use itertools::Itertools;
+use rust_i18n::t;
 use settings::ToggleableSetting as _;
 use warpui::modals::{AlertDialogWithCallbacks, AppModalCallback, ModalButton};
 use warpui::{AppContext, EntityId, SingletonEntity, ViewContext, WeakViewHandle, WindowId};
@@ -396,25 +397,33 @@ impl<'a> QuitWarningDialog<'a> {
 
         if let Some(callback) = on_confirm {
             let confirm_title = match state.scope {
-                QuitScope::Window(_) | QuitScope::Tabs(_) | QuitScope::Pane { .. } => "Yes, close",
-                QuitScope::App => "Yes, quit",
-                _ => "",
+                QuitScope::Window(_) | QuitScope::Tabs(_) | QuitScope::Pane { .. } => {
+                    t!("dialogs.yes_close").to_string()
+                }
+                QuitScope::App => t!("dialogs.yes_quit").to_string(),
+                _ => String::new(),
             };
-            buttons.push(ModalButton::for_app(confirm_title.to_string(), callback));
+            buttons.push(ModalButton::for_app(confirm_title, callback));
         }
 
         if let Some(callback) = on_save_changes {
-            buttons.push(ModalButton::for_app("Save".to_string(), callback));
+            buttons.push(ModalButton::for_app(
+                t!("dialogs.save").to_string(),
+                callback,
+            ));
         }
 
         if let Some(callback) = on_discard_changes {
-            buttons.push(ModalButton::for_app("Don't Save".to_string(), callback));
+            buttons.push(ModalButton::for_app(
+                t!("dialogs.dont_save").to_string(),
+                callback,
+            ));
         }
 
         if let Some(callback) = on_show_processes {
             if state.total_long_running_commands > 0 {
                 buttons.push(ModalButton::for_app(
-                    "Show running processes".to_string(),
+                    t!("dialogs.show_running_processes").to_string(),
                     move |app| {
                         callback(app);
                     },
@@ -423,16 +432,19 @@ impl<'a> QuitWarningDialog<'a> {
         }
 
         if let Some(callback) = on_cancel {
-            buttons.push(ModalButton::for_app("Cancel".to_string(), callback));
+            buttons.push(ModalButton::for_app(
+                t!("dialogs.cancel").to_string(),
+                callback,
+            ));
         }
 
         let title = match &state.scope {
-            QuitScope::Pane { .. } => "Close pane?",
-            QuitScope::Tabs(tabs) if tabs.len() == 1 => "Close tab?",
-            QuitScope::Tabs(_) => "Close tabs?",
-            QuitScope::Window(_) => "Close window?",
-            QuitScope::App => "Quit Warp?",
-            QuitScope::EditorTab { .. } => "Save changes?",
+            QuitScope::Pane { .. } => t!("dialogs.close_pane_title").to_string(),
+            QuitScope::Tabs(tabs) if tabs.len() == 1 => t!("dialogs.close_tab_title").to_string(),
+            QuitScope::Tabs(_) => t!("dialogs.close_tabs_title").to_string(),
+            QuitScope::Window(_) => t!("dialogs.close_window_title").to_string(),
+            QuitScope::App => t!("dialogs.quit_warp_title").to_string(),
+            QuitScope::EditorTab { .. } => t!("dialogs.save_changes_title").to_string(),
         };
 
         AlertDialogWithCallbacks::for_app(

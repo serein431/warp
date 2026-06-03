@@ -1,3 +1,4 @@
+use rust_i18n::t;
 use warpui::assets::asset_cache::AssetSource;
 use warpui::elements::{
     Align, CacheOption, ConstrainedBox, Container, CrossAxisAlignment, Element, Flex, Image,
@@ -115,7 +116,7 @@ impl SettingsWidget for AboutPageWidget {
                 .with_child(version_row.finish())
                 .with_child(
                     ui_builder
-                        .span("Copyright 2026 Warp")
+                        .span(t!("settings.about.copyright"))
                         .build()
                         .with_margin_top(16.)
                         .finish(),

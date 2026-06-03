@@ -1,4 +1,5 @@
 use ordered_float::OrderedFloat;
+use rust_i18n::t;
 use warpui::elements::{Empty, Text};
 use warpui::{AppContext, Element, SingletonEntity};
 
@@ -66,7 +67,7 @@ impl SearchItem for SeparatorSearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Section: {}", self.title)
+        t!("search.section_label", title = self.title).to_string()
     }
 
     fn is_static_separator(&self) -> bool {

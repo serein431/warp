@@ -1,6 +1,7 @@
 use ordered_float::OrderedFloat;
 use pathfinder_color::ColorU;
 use pathfinder_geometry::vector::vec2f;
+use rust_i18n::t;
 use warp_core::ui::color::blend::Blend;
 use warp_core::ui::color::coloru_with_opacity;
 use warp_core::ui::icons::Icon;
@@ -68,7 +69,7 @@ impl ConversationSearchItem {
         Flex::row()
             .with_child(
                 Text::new_inline(
-                    "New conversation",
+                    t!("search.new_conversation").to_string(),
                     appearance.ui_font_family(),
                     appearance.monospace_font_size(),
                 )
@@ -89,7 +90,7 @@ impl ConversationSearchItem {
         let appearance = Appearance::as_ref(app);
 
         let action_title = Text::new_inline(
-            "Fork current conversation",
+            t!("search.fork_current_conversation").to_string(),
             appearance.ui_font_family(),
             appearance.monospace_font_size(),
         )
@@ -243,7 +244,7 @@ impl ConversationSearchItem {
 
             let fork_button_tool_tip = appearance
                 .ui_builder()
-                .tool_tip("Fork conversation".to_string())
+                .tool_tip(t!("search.fork_conversation").to_string())
                 .build();
 
             let fork_button_inner = icon_button(
@@ -414,29 +415,31 @@ impl SearchItem for ConversationSearchItem {
 
     fn accessibility_label(&self) -> String {
         match &self.action_info {
-            ConversationAction::Resume(matched_conversation) => {
-                format!(
-                    "Conversation: {}",
-                    matched_conversation.as_ref().conversation.title()
-                )
-            }
+            ConversationAction::Resume(matched_conversation) => t!(
+                "search.conversation_label",
+                title = matched_conversation.as_ref().conversation.title()
+            )
+            .to_string(),
             ConversationAction::Fork { title, .. } => {
-                format!("Fork current conversation ({title})")
+                t!("search.fork_conversation_label", title = title).to_string()
             }
-            ConversationAction::New => "New conversation".to_string(),
+            ConversationAction::New => t!("search.new_conversation").to_string(),
         }
     }
 
     fn accessibility_help_message(&self) -> Option<String> {
         match &self.action_info {
-            ConversationAction::Resume(matched_conversation) => Some(format!(
-                "Press enter to navigate to conversation \"{}\".",
-                matched_conversation.as_ref().conversation.title()
-            )),
+            ConversationAction::Resume(matched_conversation) => Some(
+                t!(
+                    "search.navigate_to_conversation",
+                    title = matched_conversation.as_ref().conversation.title()
+                )
+                .to_string(),
+            ),
             ConversationAction::Fork { .. } => {
-                Some("Press enter to fork the current conversation into a new conversation.".into())
+                Some(t!("search.fork_conversation_help").to_string())
             }
-            ConversationAction::New => Some("Press enter to create a new conversation.".into()),
+            ConversationAction::New => Some(t!("search.new_conversation_help").to_string()),
         }
     }
 }

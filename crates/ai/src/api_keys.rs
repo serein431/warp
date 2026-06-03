@@ -35,6 +35,13 @@ pub struct CustomEndpoint {
     pub url: String,
     pub api_key: String,
     pub models: Vec<CustomEndpointModel>,
+    pub custom_headers: Vec<CustomHeader>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct CustomHeader {
+    pub name: String,
+    pub value: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -146,6 +153,7 @@ impl ApiKeyManager {
         url: String,
         api_key: String,
         models: Vec<(String, Option<String>, Option<String>)>,
+        custom_headers: Vec<(String, String)>,
         ctx: &mut ModelContext<Self>,
     ) {
         self.keys.custom_endpoints.push(CustomEndpoint {
@@ -162,6 +170,11 @@ impl ApiKeyManager {
                         .unwrap_or_else(|| Uuid::new_v4().to_string()),
                 })
                 .collect(),
+            custom_headers: custom_headers
+                .into_iter()
+                .filter(|(n, _)| !n.trim().is_empty())
+                .map(|(name, value)| CustomHeader { name, value })
+                .collect(),
         });
         ctx.emit(ApiKeyManagerEvent::KeysUpdated);
         self.write_keys_to_secure_storage(ctx);
@@ -174,6 +187,7 @@ impl ApiKeyManager {
         url: String,
         api_key: String,
         models: Vec<(String, Option<String>, Option<String>)>,
+        custom_headers: Vec<(String, String)>,
         ctx: &mut ModelContext<Self>,
     ) {
         if index >= self.keys.custom_endpoints.len() {
@@ -192,6 +206,11 @@ impl ApiKeyManager {
                         .filter(|k| !k.is_empty())
                         .unwrap_or_else(|| Uuid::new_v4().to_string()),
                 })
+                .collect(),
+            custom_headers: custom_headers
+                .into_iter()
+                .filter(|(n, _)| !n.trim().is_empty())
+                .map(|(name, value)| CustomHeader { name, value })
                 .collect(),
         };
         ctx.emit(ApiKeyManagerEvent::KeysUpdated);

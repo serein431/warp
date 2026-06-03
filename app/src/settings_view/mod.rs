@@ -276,25 +276,52 @@ pub enum SettingsSection {
 
 use std::fmt::{self, Display};
 
+use rust_i18n::t;
+
 use crate::util::bindings::custom_tag_to_keystroke;
 
 impl Display for SettingsSection {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            SettingsSection::BillingAndUsage => write!(f, "Billing and usage"),
-            SettingsSection::Keybindings => write!(f, "Keyboard shortcuts"),
-            SettingsSection::SharedBlocks => write!(f, "Shared blocks"),
-            SettingsSection::MCPServers => write!(f, "MCP Servers"),
-            SettingsSection::WarpDrive => write!(f, "Warp Drive"),
-            SettingsSection::WarpAgent => write!(f, "Warp Agent"),
-            SettingsSection::AgentProfiles => write!(f, "Profiles"),
-            SettingsSection::AgentMCPServers => write!(f, "MCP servers"),
-            SettingsSection::Knowledge => write!(f, "Knowledge"),
-            SettingsSection::ThirdPartyCLIAgents => write!(f, "Third party CLI agents"),
-            SettingsSection::CodeIndexing => write!(f, "Indexing and projects"),
-            SettingsSection::EditorAndCodeReview => write!(f, "Editor and Code Review"),
-            SettingsSection::CloudEnvironments => write!(f, "Environments"),
-            SettingsSection::OzCloudAPIKeys => write!(f, "Oz Cloud API Keys"),
+            SettingsSection::Account => write!(f, "{}", t!("settings.sections.account")),
+            SettingsSection::BillingAndUsage => {
+                write!(f, "{}", t!("settings.sections.billing_and_usage"))
+            }
+            SettingsSection::Appearance => write!(f, "{}", t!("settings.sections.appearance")),
+            SettingsSection::Features => write!(f, "{}", t!("settings.sections.features")),
+            SettingsSection::Keybindings => write!(f, "{}", t!("settings.sections.keybindings")),
+            SettingsSection::Privacy => write!(f, "{}", t!("settings.sections.privacy")),
+            SettingsSection::Referrals => write!(f, "{}", t!("settings.sections.referrals")),
+            SettingsSection::SharedBlocks => {
+                write!(f, "{}", t!("settings.sections.shared_blocks"))
+            }
+            SettingsSection::Teams => write!(f, "{}", t!("settings.sections.teams")),
+            SettingsSection::WarpDrive => write!(f, "{}", t!("settings.sections.warp_drive")),
+            SettingsSection::About => write!(f, "{}", t!("settings.sections.about")),
+            SettingsSection::MCPServers => write!(f, "{}", t!("settings.sections.mcp_servers")),
+            SettingsSection::WarpAgent => write!(f, "{}", t!("settings.sections.warp_agent")),
+            SettingsSection::AgentProfiles => {
+                write!(f, "{}", t!("settings.sections.agent_profiles"))
+            }
+            SettingsSection::AgentMCPServers => {
+                write!(f, "{}", t!("settings.sections.agent_mcp_servers"))
+            }
+            SettingsSection::Knowledge => write!(f, "{}", t!("settings.sections.knowledge")),
+            SettingsSection::ThirdPartyCLIAgents => {
+                write!(f, "{}", t!("settings.sections.third_party_cli_agents"))
+            }
+            SettingsSection::CodeIndexing => {
+                write!(f, "{}", t!("settings.sections.code_indexing"))
+            }
+            SettingsSection::EditorAndCodeReview => {
+                write!(f, "{}", t!("settings.sections.editor_and_code_review"))
+            }
+            SettingsSection::CloudEnvironments => {
+                write!(f, "{}", t!("settings.sections.cloud_environments"))
+            }
+            SettingsSection::OzCloudAPIKeys => {
+                write!(f, "{}", t!("settings.sections.oz_cloud_api_keys"))
+            }
             _ => write!(f, "{self:?}"),
         }
     }
@@ -1102,7 +1129,7 @@ pub struct SettingsView {
 
 impl SettingsView {
     pub fn new(page: Option<SettingsSection>, ctx: &mut ViewContext<Self>) -> Self {
-        let pane_configuration = ctx.add_model(|_ctx| PaneConfiguration::new("Settings"));
+        let pane_configuration = ctx.add_model(|_ctx| PaneConfiguration::new(t!("settings.title")));
 
         let global_resource_handles = GlobalResourceHandlesProvider::as_ref(ctx).get().clone();
         // Main settings page with accounts info
@@ -1279,19 +1306,19 @@ impl SettingsView {
         let mut nav_items = vec![
             SettingsNavItem::Page(SettingsSection::Account),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Agents",
+                t!("settings.umbrellas.agents"),
                 SettingsSection::ai_subpages().to_vec(),
             )),
             SettingsNavItem::Page(SettingsSection::BillingAndUsage),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Code",
+                t!("settings.umbrellas.code"),
                 vec![
                     SettingsSection::CodeIndexing,
                     SettingsSection::EditorAndCodeReview,
                 ],
             )),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Cloud platform",
+                t!("settings.umbrellas.cloud_platform"),
                 vec![
                     SettingsSection::CloudEnvironments,
                     SettingsSection::OzCloudAPIKeys,
@@ -2755,7 +2782,7 @@ impl BackingView for SettingsView {
         _ctx: &view::HeaderRenderContext<'_>,
         _app: &AppContext,
     ) -> view::HeaderContent {
-        view::HeaderContent::simple("Settings")
+        view::HeaderContent::simple(t!("settings.title"))
     }
 
     fn set_focus_handle(&mut self, focus_handle: PaneFocusHandle, _ctx: &mut ViewContext<Self>) {

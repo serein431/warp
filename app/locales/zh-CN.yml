@@ -1,0 +1,916 @@
+settings:
+  title: 设置
+  click_to_learn_more: 点击查看文档了解更多
+  not_synced_tooltip: 此设置不会同步到其他设备
+  reset_to_default: 恢复默认
+  sections:
+    account: 账户
+    billing_and_usage: 账单与用量
+    appearance: 外观
+    features: 功能
+    keybindings: 快捷键
+    privacy: 隐私
+    referrals: 推荐
+    shared_blocks: 共享区块
+    teams: 团队
+    warp_drive: Warp 云盘
+    warpify: Warpify
+    about: 关于
+    mcp_servers: MCP 服务器
+    warp_agent: Warp 智能体
+    agent_profiles: 配置方案
+    agent_mcp_servers: MCP 服务器
+    knowledge: 知识库
+    third_party_cli_agents: 第三方 CLI 智能体
+    code_indexing: 索引与项目
+    editor_and_code_review: 编辑器与代码审查
+    cloud_environments: 环境
+    oz_cloud_api_keys: Oz Cloud API 密钥
+  umbrellas:
+    agents: 智能体
+    code: 代码
+    cloud_platform: 云平台
+  account:
+    title: 账户
+    sign_up: 注册
+    free: 免费
+    compare_plans: 比较方案
+    contact_support: 联系支持
+    manage_billing: 管理账单
+    upgrade_to_turbo: 升级到 Turbo 方案
+    upgrade_to_lightspeed: 升级到 Lightspeed 方案
+    settings_sync: 设置同步
+    referral_cta: 邀请好友和同事使用 Warp，赢取奖励
+    refer_a_friend: 邀请好友
+    log_out: 退出登录
+    version: 版本
+    up_to_date: 已是最新
+    check_for_updates: 检查更新
+    checking_for_update: 正在检查更新…
+    downloading_update: 正在下载更新…
+    update_available: 有可用更新
+    relaunch_warp: 重启 Warp
+    updating: 正在更新…
+    installed_update: 已安装更新
+    unable_to_install: 有新版本可用，但无法安装
+    update_warp_manually: 手动更新 Warp
+    unable_to_launch: 已安装新版本，但无法启动
+    not_yet_loaded: 尚未加载
+    refreshing: 刷新中…
+    using_injected_token: 使用注入的令牌 (WARP_IAP_TOKEN)
+    staging_iap_credentials: 预发布 IAP 凭据
+    refresh: 刷新
+  about:
+    copyright: Copyright 2026 Warp
+  appearance:
+    themes: 主题
+    icon: 图标
+    window: 窗口
+    input: 输入框
+    panes: 面板
+    blocks: 区块
+    text: 文本
+    cursor: 光标
+    tabs: 标签页
+    fullscreen_apps: 全屏应用
+    pin_bottom_warp: 固定在底部（Warp 模式）
+    pin_top_reverse: 固定在顶部（反向模式）
+    start_top_classic: 从顶部开始（经典模式）
+    icon_aurora: Aurora
+    icon_default: 默认
+    icon_classic_1: 经典 1
+    icon_classic_2: 经典 2
+    icon_classic_3: 经典 3
+    icon_classic_4: 经典 4
+    icon_classic_5: 经典 5
+    icon_classic_6: 经典 6
+    icon_classic_7: 经典 7
+    never: 从不
+    always: 始终
+    on_low_dpi: 在低 DPI 显示器上
+    only_retina: 仅在 Retina 显示器上
+    only_named_colors: 仅对命名颜色
+    when_windowed: 窗口模式时
+    only_on_hover: 仅在悬停时
+    right: 右
+    left: 左
+    start_input_top: 输入框置顶
+    pin_input_top: 固定输入框到顶部
+    pin_input_bottom: 固定输入框到底部
+    toggle_input_mode: 切换输入模式（Warp/经典）
+    always_show_tab_bar: 始终显示标签栏
+    hide_tab_bar_fullscreen: 全屏时隐藏标签栏
+    show_tab_bar_hover: 仅在悬停时显示标签栏
+  features:
+    copy_on_select: 终端中选中即复制
+    linux_clipboard: Linux 选区剪贴板
+    autocomplete_symbols: 自动补全引号、括号和方括号
+    restore_session: 启动时恢复窗口、标签页和面板
+    left_option_meta: 左 Option 键作为 Meta
+    right_option_meta: 右 Option 键作为 Meta
+    left_alt_meta: 左 Alt 键作为 Meta
+    right_alt_meta: 右 Alt 键作为 Meta
+    scroll_reporting: 滚动报告
+    completions_typing: 键入时显示补全
+    command_corrections: 命令纠错
+    syntax_highlighting: 语法高亮
+    audible_bell: 终端响铃
+    autosuggestions: 自动建议
+    autosuggestion_hint: 自动建议快捷键提示
+    autosuggestion_ignore: 自动建议忽略按钮
+    ssh_wrapper: Warp SSH 封装
+    tooltip_links: 点击链接时显示提示
+    long_running_notifications: 长时间运行命令通知
+    agent_notifications: 智能体任务完成通知
+    attention_notifications: 需要注意的通知
+    notification_sounds: 通知声音
+    in_app_notifications: 应用内智能体通知
+    quit_warning: 退出警告对话框
+    mouse_reporting: 鼠标报告
+    alias_expansion: 别名展开
+    middle_click_paste: 中键粘贴
+    code_default_editor: 将 code 设为默认编辑器
+    input_hint: 输入提示文本
+    vim_keybindings: 使用 Vim 快捷键编辑命令
+    tab_key: Tab
+  keybindings:
+    search_placeholder: 按名称或按键搜索（如 "cmd d"）
+    shortcut_conflict_warning: 此快捷键与其他键绑定冲突
+    default_button: 默认
+    cancel_button: 取消
+    clear_button: 清除
+    save_button: 保存
+    add_custom_desc: 在下方为现有操作添加自定义快捷键。
+    use_word: 使用
+    reference_desc: 可随时在侧面板中查看这些快捷键。
+    not_synced: 快捷键不会同步到云端
+    configure: 配置快捷键
+    command_column: 命令
+    press_new_shortcut: 按下新的快捷键
+  privacy:
+    safe_mode_title: 敏感信息脱敏
+    safe_mode_description: 启用后，Warp 将检测并隐藏命令输出中可能敏感的值，如密码和 API 密钥。
+    custom_secret_title: 自定义敏感信息脱敏
+    custom_secret_description: 启用后，任何匹配指定正则表达式的终端输出将被视为敏感信息并进行脱敏处理。
+    telemetry_title: 帮助改进 Warp
+    telemetry_description: 通过发送匿名使用数据和诊断信息帮助改进 Warp。不会收集任何终端输入或输出。
+    telemetry_description_old: 通过发送匿名使用数据帮助改进 Warp。
+    telemetry_free_tier_note: 在免费套餐中，必须启用分析才能使用 AI 功能。
+    data_management_title: 管理数据
+    data_management_description: 查看和管理存储的数据，包括终端历史和 AI 对话。
+    data_management_link: 访问数据管理页面
+    policy_title: 隐私政策
+    policy_link: 阅读 Warp 的隐私政策
+    add_regex_pattern: 添加正则表达式模式
+    personal: 个人
+    enterprise: 企业
+    enterprise_cannot_modify: 企业敏感信息脱敏设置不可修改。
+    no_enterprise_regexes: 您的组织尚未配置企业正则表达式。
+    recommended: 推荐
+    add_all: 全部添加
+    enabled_by_org: 由您的组织启用。
+    secret_visual_mode: 敏感信息可视化脱敏模式
+    add_regex: 添加正则
+    managed_by_org: 此设置由您的组织管理。
+    read_more_data: 了解更多关于 Warp 数据使用的信息
+    send_crash_reports: 发送崩溃报告
+    crash_reports_desc: 崩溃报告有助于调试和改进稳定性。
+    store_ai_cloud: 将 AI 对话存储在云端
+    network_log_console: 网络日志控制台
+    view_network_logging: 查看网络日志
+  ai:
+    next_command_desc: 让 AI 根据之前的输出建议下一个要运行的命令。
+    prompt_suggestions_desc: 让 AI 根据终端上下文建议自然语言提示。
+    suggested_code_banners_desc: 让 AI 根据终端上下文建议代码差异和查询。
+    natural_language_autosuggestions: 让 AI 根据终端上下文建议自然语言自动补全。
+    shared_block_title_desc: 让 AI 根据内容为共享区块生成标题。
+    git_operations_desc: 让 AI 生成提交消息和拉取请求描述。
+    agent_decides: 智能体决定
+    always_allow: 始终允许
+    always_ask: 始终询问
+    ask_on_first_write: 首次写入时询问
+    select_mcp_servers: 选择 MCP 服务器
+    add_profile: 添加配置方案
+    add_custom_model: + 添加自定义模型
+    add_custom_endpoint: 添加自定义端点
+    new_tab: 新标签页
+    split_pane: 拆分面板
+    edit: 编辑
+    edit_custom_endpoint: 编辑自定义端点
+    endpoint_added: 端点已添加
+    endpoint_saved: 端点已保存
+  code:
+    feature_name: 代码
+    init_settings_header: 初始化设置
+    codebase_indexing: 代码库索引
+    index_description: Warp 可以自动索引代码仓库，以提供上下文感知的 AI 辅助。
+    indexing_ignore_desc: 要排除特定文件或目录，请创建 .warpindexingignore 文件。
+    auto_index_name: 默认索引新文件夹
+    auto_index_desc: 启用后，Warp 将自动索引在终端中打开的新文件夹。
+    indexing_disabled_admin: 团队管理员已禁用代码库索引。
+    indexing_enabled_admin: 团队管理员已启用代码库索引。
+    indexing_disabled_ai: 必须启用 AI 功能才能使用代码库索引。
+    index_limit_reached: 已达到代码库索引数量上限。
+    codebase_indexing_title: 代码库索引
+    editor_code_review: 编辑器与代码审查
+    index_new_folder: 索引新文件夹
+    initialized_folders: 已初始化 / 已索引的文件夹
+    no_folders: 尚未初始化任何文件夹。
+    open_project_rules: 打开项目规则
+    indexing_label: 索引
+    no_index_created: 未创建索引
+    syncing: 同步中…
+    synced: 已同步
+    codebase_too_large: 代码库过大
+    stale: 已过期
+    failed: 失败
+    no_index_built: 未构建索引
+    index_limit_reached_status: 索引数量已达上限
+    unavailable: 不可用
+    disabled: 已禁用
+    queued: 排队中
+    indexing_progress: 索引中…
+workspace:
+  project_explorer: 项目浏览器
+  global_search: 全局搜索
+  warp_drive: Warp 云盘
+  agent_conversations: 智能体对话
+  code_review_panel: 代码审查面板
+  agent_management_panel: 智能体管理面板
+  tabs_panel: 标签页面板
+  tools_panel: 工具面板
+  notifications: 通知
+  new_tab: 新建标签页
+  tab_configs: 标签页配置
+  settings: 设置
+  sign_up: 注册
+  warp_essentials: Warp 精选
+  update_relaunch: 更新并重启 Warp
+  update_warp_manually: 手动更新 Warp
+  update_warp: 更新 Warp
+  whats_new: 最新动态
+  keyboard_shortcuts: 快捷键
+  documentation: 文档
+  feedback: 反馈
+  view_logs: 查看 Warp 日志
+  slack: Slack
+  billing_usage: 账单与用量
+  upgrade: 升级
+  invite_friend: 邀请好友
+  log_out: 退出登录
+  sign_in: 登录
+  agent: 智能体
+  terminal: 终端
+  cloud_agent: 云端智能体
+  new_tab_config: 新建标签页配置
+  new_tab_group: 新建标签页分组
+  new_worktree_config: 新建工作区配置
+  reopen_closed: 重新打开已关闭的会话
+  out_of_date_banner: 您的应用版本过旧，部分功能可能无法正常工作。请立即更新。
+  update_now: 立即更新
+  login_expired: 您的登录已过期。
+  offline_warning: 离线状态下部分功能可能不可用
+  out_of_date_needs_update: 您的应用版本过旧，需要更新。
+  restart_and_update: 重启应用并立即更新
+  warp_updated: Warp 已更新！
+  conversation_deleted: 对话已删除
+  failed_load_conversation: 加载对话失败。
+  search_repos: 搜索仓库
+  search_tabs: 搜索标签页…
+  search_sessions: 搜索会话、智能体、文件…
+  rearrange_toolbar_items: 重新排列工具栏项目
+  local_docker_sandbox: 本地 Docker 沙盒
+  move_group_up: 上移分组
+  move_group_down: 下移分组
+  close_all_tabs_in_group: 关闭分组中的所有标签页
+  close_other_tabs: 关闭其他标签页
+  close_tabs_above: 关闭上方标签页
+  close_tabs_below: 关闭下方标签页
+  ungroup_tabs: 取消分组
+  new_tab_in_group: 在分组中新建标签页
+  rename: 重命名
+  rename_pane: 重命名面板
+  reset_pane_name: 重置面板名称
+  rename_active_pane: 重命名活动面板
+  reset_active_pane_name: 重置活动面板名称
+  current_version: 当前版本为 %{version}
+  install_update: 安装更新 (%{version})
+  updating_to: 正在更新至 (%{version})
+  untitled_pane: 未命名面板
+  new_group: 新建分组
+  untitled_group: 未命名分组
+  conversation: 对话
+  install_update_tab: 安装更新
+  new_api_key: 新建 API 密钥
+  add_new_repo: ' + 添加新仓库'
+  tab_config_chip_text: 在此处访问您的标签页配置。
+  open_tab_config: '打开: %{name}'
+  remote_control_link_copied: 远程控制链接已复制。
+  failed_load_conversation_data: 加载对话数据失败。
+  out_of_ai_credits: 您的 AI 额度似乎已用完。
+  failed_load_conversation_for_fork: 加载要分叉的对话失败。
+  conversation_forking_failed: 对话分叉失败。
+  forked_conversation: 已分叉「%{title}」
+  no_notification_permission: Warp 没有发送桌面通知的权限。
+  starting_cloud_environment: 正在为此会话启动云端环境…
+  resource_not_found: 资源未找到或访问被拒绝
+  no_pane_for_context: 没有打开的终端面板。请打开新面板以附加为上下文。
+  plan_already_in_context: 此计划已在上下文中。
+  command_still_running: 此会话中的命令仍在运行。
+  cannot_open_new_session: 无法打开新的终端会话
+  plan_synced: 计划已同步到您的 Warp 云盘
+  failed_remove_tab_config: '删除标签页配置失败: %{error}'
+  staging_api_call_failed: 预发布 API 调用失败。您的 IP 地址是否已更改？
+  failed_load_tab_config: '加载标签页配置 %{path} 失败: %{error}'
+  failed_create_log_bundle: '创建日志包失败: %{error}'
+  cli_install_success: Oz CLI 安装成功！您现在可以在命令行中运行 '%{command}'。
+  cli_uninstall_success: Oz 命令已成功卸载。
+  failed_install_cli: '安装 Oz 命令失败: %{error}'
+  failed_uninstall_cli: '卸载 Oz 命令失败: %{error}'
+  handoff_open_cloud_pane_failed: 无法打开云端面板进行交接。请重试，如果问题持续，请重启 Warp。
+  handoff_no_active_session: 没有活动的终端会话可供交接。请聚焦一个面板后重试。
+  handoff_command_running: 命令运行时无法交接。请取消命令或等待其完成。
+  handoff_conversation_not_synced: 您的对话尚未同步到云端。请尝试发送另一条消息，然后再次交接。
+  handoff_start_failed: 无法启动交接。请检查网络连接后重试。
+  handoff_save_failed: 无法在本地保存您的对话。请尝试发送另一条消息，然后再次交接。
+  open_file: 打开文件
+  learn_more: 了解更多
+  upgrade_for_credits: 升级以获取更多额度。
+  troubleshoot_notifications: 排查通知问题
+  view_changelog: 查看更新日志
+  view_link: 查看
+  undo: 撤销
+  check_latest_version: 查看最新版本并重试。
+  fix_with_oz: 使用 Oz 修复
+  workflow_no_longer_available: 此工作流已不可用。
+  warp_unable_launch_new_version: Warp 无法启动新安装的版本。
+  disabled_all_sync_inputs: 已禁用所有同步输入。
+  failed_delete_conversation: 删除对话失败。请退出智能体视图后重试。
+  more_info: 更多信息
+menus:
+  warp: Warp
+  file: 文件
+  edit: 编辑
+  view: 视图
+  tab: 标签页
+  ai: AI
+  blocks: 区块
+  drive: 云盘
+  window: 窗口
+  help: 帮助
+  new_window: 新建窗口
+  preferences: 偏好设置
+  privacy_policy: 隐私政策…
+  debug: 调试
+  set_default_terminal: 设为默认终端
+  log_out: 退出登录
+  open_recent: 最近打开
+  use_warps_prompt: 使用 Warp 提示符
+  copy_on_select: 终端中选中即复制
+  synchronize_inputs: 同步输入
+  toggle_mouse_reporting: 切换鼠标报告
+  toggle_scroll_reporting: 切换滚动报告
+  toggle_focus_reporting: 切换焦点报告
+  compact_mode: 紧凑模式
+  new_terminal_tab: 新建终端标签页
+  new_agent_tab: 新建智能体标签页
+  save_new: 另存为…
+  send_feedback: 发送反馈…
+  warp_documentation: Warp 文档…
+  github_issues: GitHub Issues…
+  warp_slack_community: Warp Slack 社区…
+  show_init_block: 显示初始化区块
+  hide_init_block: 隐藏初始化区块
+  show_inband_blocks: 显示带内命令区块
+  hide_inband_blocks: 隐藏带内命令区块
+  show_ssh_blocks: 显示 Warpified SSH 区块
+  hide_ssh_blocks: 隐藏 Warpified SSH 区块
+  enable_shell_debug: 为新会话启用 Shell 调试模式 (-x)
+  disable_shell_debug: 为新会话禁用 Shell 调试模式 (-x)
+  enable_inband_generators: 为新会话启用带内生成器
+  disable_inband_generators: 为新会话禁用带内生成器
+  enable_pty_recording: 启用 PTY 录制模式 (warp.pty.recording)
+  disable_pty_recording: 禁用 PTY 录制模式 (warp.pty.recording)
+  export_settings_csv: 导出默认设置为 CSV 到主目录
+  manually_toggle_network: 手动切换网络状态
+  create_anonymous_user: 创建匿名用户
+dialogs:
+  yes_close: 是的，关闭
+  yes_quit: 是的，退出
+  save: 保存
+  dont_save: 不保存
+  show_running_processes: 显示运行中的进程
+  cancel: 取消
+  close_pane_title: 关闭面板？
+  close_tab_title: 关闭标签页？
+  close_tabs_title: 关闭标签页？
+  close_window_title: 关闭窗口？
+  quit_warp_title: 退出 Warp？
+  save_changes_title: 保存更改？
+  dont_show_again: 不再显示。
+  close_session: 关闭会话
+  close_session_title: 关闭会话？
+  close_shared_session_desc: 您即将关闭一个正在共享的会话。关闭后将结束所有人的共享。
+  delete: 删除
+  delete_conversation_title: 删除对话？
+  delete_conversation_named_title: 删除 '%{name}'？
+  delete_conversation_desc: 此对话将被永久删除。此操作无法撤销。
+  rewind: 回退
+  rewind_desc: 确定要回退吗？这将把您的代码和对话恢复到此时间点之前的状态，并取消智能体当前正在运行的所有命令。原始对话的副本将保存在您的对话历史中。
+  rewind_info: 回退不会影响手动编辑或通过 shell 命令编辑的文件。
+  open_in_desktop: 在 Warp 桌面版中打开？
+  download_desktop: 下载 Warp 桌面版？
+  open_in_warp: 在 Warp 中打开
+  download: 下载
+  true: 是
+  learn_more: 了解更多
+  future_links_desktop: 未来的链接将自动在桌面版中打开。
+search:
+  search_command: 搜索命令
+  no_results: 未找到结果
+  no_results_found: 未找到结果。
+  active_pane_conversations: 活动面板对话
+  other_active_conversations: 其他活动对话
+  past_conversations: 历史对话
+  new_conversation: 新建对话
+  fork_current_conversation: 分叉当前对话
+  fork_conversation: 分叉对话
+  current: 当前
+  running: 运行中…
+  completed: 已完成
+  completed_over_hour: 1 小时前完成
+  completed_minute: '%{mins} 分钟前完成'
+  completed_minutes: '%{mins} 分钟前完成'
+  no_timestamp: 未找到时间戳
+  empty_session: 空会话
+  create_new_tab: 新建标签页
+  create_new_window: 新建窗口
+  split_pane_down: 向下拆分面板
+  split_pane_right: 向右拆分面板
+  split_pane_up: 向上拆分面板
+  split_pane_left: 向左拆分面板
+  search_history: 搜索历史记录、工作流等
+  loading: 加载中…
+  upgrade: 升级
+  out_of_credits: 您的额度已用完。
+  out_of_credits_contact_admin: 您的额度已用完。请联系团队管理员升级以获取更多额度。
+  for_more_credits: 以获取更多额度。
+  ask_warp_ai: 向 Warp AI 请求命令建议
+  translate_command: 使用 Warp AI 翻译为 shell 命令
+  error_no_results: 未找到结果。请使用更具体的查询重试。
+  error_something_wrong: 出了点问题。请重试。
+  error_rate_limited: 您的 AI 额度已用完。请稍后重试。
+  command_search: 命令搜索
+  looking_for: 我在找…
+  example_queries: 示例查询
+  welcome_placeholder: 编码、构建或搜索任何内容…
+  add_repository: 添加仓库
+  terminal_session: 终端会话
+  search_reference: 搜索参考
+  not_visible: 对其他用户不可见
+  error_finding_results: 查找结果出错
+  untitled: 无标题
+  recent: 最近
+  suggested: 推荐
+  cannot_switch_conversation: 智能体正在监控命令时无法切换对话。
+  cannot_start_conversation: 智能体正在监控命令时无法开始新对话。
+  selected_tab: 已选中标签页：%{name}。
+  navigate_to_tab: 按回车键导航到标签页：%{name}。
+  selected_item: 已选中 %{name}。
+  launch_config_help: 按回车键使用此启动配置。
+  navigate_to_session: 按回车键导航到此会话。
+  selected_session: 已选中 %{prompt}。%{context}。
+  section_label: 分区：%{title}
+  selected_option: 已选中 %{name}。
+  launch_session_help: 按回车键启动此会话。
+  directory_label: 目录：%{path}
+  file_label: 文件：%{path}
+  navigate_to_directory: 按回车键导航到此目录
+  open_file_help: 按回车键打开此文件
+  create_file_named: 创建名为 %{name} 的文件…
+  create_file_label: 创建文件：%{name}
+  create_file_help: 按回车键在当前目录创建 %{name}
+  notebook_label: 笔记本：%{title}
+  workflow_label: 工作流：%{name}
+  env_vars_label: 环境变量：%{name}
+  repo_label: 仓库：%{path}
+  conversation_label: 对话：%{title}
+  fork_conversation_label: 分叉当前对话（%{title}）
+  navigate_to_conversation: 按回车键导航到对话「%{title}」。
+  fork_conversation_help: 按回车键将当前对话分叉为新对话。
+  new_conversation_help: 按回车键创建新对话。
+  loading_suggestions: 正在加载%{filter}建议
+  selected_result: 已选中 %{label}
+commands:
+  new_conversation: 开始新对话
+  new_cloud_conversation: 开始新的云智能体对话
+  add_mcp: 通过 MCP 设置页面添加新的 MCP 服务器
+  pull_pr_comments: 拉取 GitHub PR 审查评论
+  create_environment: 通过引导设置创建 Oz 环境（Docker 镜像 + 仓库）
+  create_docker_sandbox: 创建新的 Docker 沙箱终端会话
+  create_new_project: 让 Oz 引导您创建新的编码项目
+  open_skill: 在 Warp 内置编辑器中打开技能的 Markdown 文件
+  invoke_skill: 调用技能
+  add_prompt: 添加新的智能体提示词
+  add_rule: 为智能体添加新的全局规则
+  open_file: 在 Warp 代码编辑器中打开文件
+  rename_tab: 重命名当前标签页
+  set_tab_color: 设置当前标签页颜色
+  fork_conversation: 在新面板或新标签页中分叉当前对话
+  handoff: 将此对话移交给云智能体
+  open_code_review: 打开代码审查
+  index: 索引此代码库
+  init: 索引此代码库并生成 AGENTS.md 文件
+  open_project_rules: 打开项目规则文件 (AGENTS.md)
+  open_mcp_servers: 打开 MCP 服务器
+  open_settings_file: 打开设置文件 (TOML)
+  changelog: 打开最新更新日志
+  send_feedback: 发送反馈
+  switch_repo: 切换到另一个已索引的仓库
+  open_rules: 查看所有全局和项目规则
+  new_alias: 开始新对话（/agent 的别名）
+  switch_model: 切换基础智能体模型
+  switch_host: 切换云智能体执行主机
+  switch_harness: 切换云智能体 Harness
+  switch_environment: 切换云智能体环境
+  switch_profile: 切换活动执行配置方案
+  plan: 提示智能体进行研究并为任务创建计划
+  orchestrate: 将任务分解为子任务并使用多个智能体并行运行
+  compact: 通过总结对话历史释放上下文
+  compact_and: 压缩对话然后发送后续提示
+  queue: 在智能体完成响应后排队发送提示
+  fork_and_compact: 分叉当前对话并在分叉副本中压缩
+  fork_from: 从特定查询分叉对话
+  continue_locally: 在本地继续此云对话
+  usage: 打开账单与用量设置
+  remote_control: 为此会话启动远程控制
+  cost: 切换额度使用详情
+  conversations: 打开对话历史
+  prompts: 搜索已保存的提示词
+  rewind: 回退到对话中的先前时间点
+  export_clipboard: 将当前对话以 Markdown 格式导出到剪贴板
+  export_file: 将当前对话导出为 Markdown 文件
+ai_agent:
+  agent_waiting: 智能体等待指令中…
+  warping: 正在处理…
+  adjusting_tasks: 正在调整任务…
+  generating_fix: 正在生成修复…
+  creating_diff: 正在创建差异…
+  preparing_question: 正在准备问题…
+  generating_plan: 正在生成计划…
+  updating_plan: 正在更新计划…
+  summarizing_conversation: 正在总结对话…
+  summarizing_command_output: 正在总结命令输出…
+  searching_codebase: 正在搜索代码库…
+  reading_files: 正在读取文件…
+  grepping: 正在搜索…
+  finding_files: 正在查找文件…
+  executing_command: 正在执行命令…
+  writing_command_input: 正在写入命令输入…
+  waiting_command_exit: 等待命令退出…
+  searching_web: 正在搜索网页…
+  fetching_pr_comments: 正在获取 PR 评论…
+  generating_command: 正在生成命令…
+  permission_write_command: 可以向此运行中的命令写入以下内容吗？
+  permission_file_access: 授权访问以下文件？
+  permission_repo_access: 授权访问以下仓库？
+  permission_search_files: 可以搜索此目录中的文件吗？
+  permission_run_command: 可以运行此命令并读取输出吗？
+  permission_call_mcp_tool: 可以调用此 MCP 工具吗？
+  permission_upload_artifact: 授权上传此工件？
+  permission_transfer_control: 智能体请求您接管控制。
+  take_over: 接管
+  take_over_tooltip: 接管命令控制
+  stop_agent_task: 停止智能体任务
+  monitoring_command: 智能体正在监控命令…
+  needs_input: 智能体需要您的输入才能继续
+  user_in_control: 用户控制中。
+  user_in_control_short: 用户控制中
+  paused_user_in_control: 智能体已暂停。用户控制中。
+  agent_errored: 智能体遇到问题。请接管控制。
+  viewing_command_detail: 查看命令详情
+  viewing_mcp_tool_detail: 查看 MCP 工具调用详情
+  thinking: 思考中
+  thought_for: 思考了 %{duration}
+  good_response: 回复有帮助
+  bad_response: 回复无帮助
+  continue_conversation: 继续对话
+  fork_conversation: 分叉对话
+  show_credit_details: 显示额度使用详情
+  resume_conversation: 继续对话
+  conversation_summarized: 对话已总结
+  stopped_task: 已停止任务
+  stopped_task_named: 已停止任务："%{name}"
+  stopped_task_progress: 已停止任务 %{current}/%{total}："%{name}"
+  reject: 拒绝
+  run: 运行
+  edit: 编辑
+  done: 完成
+  auto_approve: 自动批准
+  cancel: 取消
+  refine: 优化
+  accept: 接受
+  accept_continue: 接受并继续使用智能体
+  iterate_with_agent: 与智能体迭代
+  dismiss: 忽略
+  review_changes: 审查更改
+  expand: 展开
+  collapse: 折叠
+  prompt_to_interact: 输入提示与智能体交互
+  waiting_instructions: 智能体等待指令中
+  waiting_command_exit_header: 智能体正在等待命令退出
+  needs_permission: 智能体需要您的许可才能继续
+  agent_in_control: 智能体控制中
+  user_in_control_header: 用户控制中
+  start_conversation: 在下方发送提示以开始新对话
+  new_oz_conversation: 新 Oz 智能体对话
+  new_oz_cloud_conversation: 新 Oz 云智能体对话
+  start_agent_conversation: 开始新的智能体对话
+  start_cloud_agent_conversation: 开始新的云智能体对话
+  tasks: 任务
+  outdated: 已过时
+  setting_up_env: 正在设置环境
+  exit: 退出
+  exit_agent_input: 退出智能体输入
+  show_responses: 显示回复
+  hide_responses: 隐藏回复
+  show_agent_responses: 显示智能体回复
+  hide_agent_responses: 隐藏智能体回复
+  failed_read_files: 读取文件失败
+  searched: 已搜索
+  searching: 搜索中
+  always_allow_file_access: 始终允许文件访问以用于编码任务
+  always_allow_file_access_repo: 始终允许此仓库的文件访问
+  manage_ai_autonomy: 管理 AI 自主权限
+  open_skill: 打开技能
+  new_conversation_started: 已开始新对话
+  continuing_conversation: 继续当前对话
+  new_conversation_cancelled: 新对话建议已取消
+  start_new_conversation: 开始新对话
+  grep_for: '搜索 '
+  grepping_for: '正在搜索 '
+  grep_patterns: 在 %{path} 中搜索以下模式
+  grepping_patterns_in: 正在 %{path} 中搜索以下模式
+  cancelled_grep_patterns: 已取消在 %{path} 中搜索以下模式
+  search_files_match: '搜索匹配的文件 '
+  finding_files_match: '正在查找匹配的文件 '
+  find_files_patterns: 在 %{path} 中查找匹配以下模式的文件
+  finding_files_patterns: 正在在 %{path} 中查找匹配以下模式的文件
+  cancelled_search_files_patterns: 已取消在 %{path} 中查找匹配以下模式的文件
+  view_screenshot: 查看截图
+  references: 参考
+  debug_output: 调试输出
+  listing_messages: 列出消息
+  grepping_patterns: 正在搜索模式
+  grepping_patterns_detail: 正在搜索模式：%{patterns}
+  reading_messages: 正在读取 %{count} 条消息
+  searching_in: 正在搜索 %{path}
+  mermaid_diagram: Mermaid 图表
+  error_apology: 抱歉，我无法完成该请求。
+  internal_error: Warp 内部错误。
+drive:
+  title: Warp 云盘
+  share_desc: 与团队成员分享命令和知识。
+  folder: 文件夹
+  notebook: 笔记本
+  workflow: 工作流
+  prompt: 提示词
+  env_vars: 环境变量
+  new_folder: 新建文件夹
+  new_notebook: 新建笔记本
+  new_workflow: 新建工作流
+  new_prompt: 新建提示词
+  new_env_vars: 新建环境变量
+  import: 导入
+  remove: 移除
+  offline_readonly: 您当前处于离线状态。部分文件将为只读模式。
+  sort_by: 排序方式
+  retry_sync: 重试同步
+  empty_trash: 清空回收站
+  trash_header: 回收站
+  trash: 回收站
+  trash_retention: 回收站中的项目将在 30 天后永久删除。
+  syncing: 正在同步 Warp 云盘
+  sign_up: 注册
+  compare_plans: 比较方案
+  manage_billing: 管理账单
+  create_team: 创建团队
+  rename: 重命名
+  copy_link: 复制链接
+  share: 分享
+  duplicate: 复制
+  export: 导出
+  open: 打开
+  edit: 编辑
+  restore: 恢复
+  delete_forever: 永久删除
+  attach_to_session: 附加到活动会话
+  copy_id: 复制 ID
+  copy_variables: 复制变量
+  load_in_subshell: 在子 Shell 中加载
+  open_on_desktop: 在桌面版中打开
+  collapse_all: 全部折叠
+  retry: 重试
+  revert_to_server: 恢复到服务器版本
+  copy_prompt: 复制提示词
+  copy_workflow_text: 复制工作流文本
+  cancel: 取消
+  create: 创建
+  confirm_delete_team: 确定要删除此团队吗？
+  confirm_leave_team: 确定要离开此团队吗？
+  confirm_remove_member: 确定要移除此成员吗？
+  delete_team_body: 删除此团队将永久删除该团队及其所有相关内容，包括账单信息或积分。您将无法恢复它们。
+  leave_team_body: 您需要重新被邀请才能重新加入。
+  leave_team_reload_credits_body: 如果您离开此团队，您将失去与该团队绑定的所有剩余充值积分的访问权限。如果您稍后重新加入同一团队，您将重新获得任何未使用、未过期积分的访问权限。
+  remove_member_reload_credits_body: 此成员将失去与该团队绑定的所有剩余充值积分的访问权限。如果他们稍后重新加入，将重新获得任何未使用、未过期积分的访问权限。
+  yes_delete: 是的，删除
+  yes_leave: 是的，离开
+  leave_team: 离开团队
+  remove_member: 移除成员
+  confirm_empty_trash: 确定要清空回收站吗？
+  empty_trash_body: 此操作无法撤销。
+  yes_empty_trash: 是的，清空回收站
+  notebook_name: 笔记本名称
+  folder_name: 文件夹名称
+  collection_name: 集合名称
+  no_access: 无访问权限
+  emails: 邮箱地址
+  invite: 邀请
+  who_has_access: 谁有访问权限
+  only_people_invited: 仅受邀人员
+  anyone_with_link: 拥有链接的任何人
+  share_qr_code: 分享会话二维码
+  download_qr: 下载二维码
+  show_qr: 显示二维码
+  untitled_workflow: 未命名工作流
+  add_description: 添加描述
+  new_argument: 新建参数
+  description: 描述
+  default_value: 默认值（可选）
+  save_workflow: 保存工作流
+  keep_editing: 继续编辑
+  discard_changes: 放弃更改
+  copy_workflow: 复制工作流文本
+  unsaved_changes: 您有未保存的更改。
+  finished_exporting: 导出完成
+  export_failed: 导出失败
+  exported_object: 已导出对象
+  team_zero_state: 将个人工作流或笔记本拖拽或移动到此处，与团队分享。
+  sign_up_desc: 免费注册以增加存储空间并解锁更多功能。
+  only_invited_teammates: 仅受邀队友
+  teammates_with_link: 拥有链接的队友
+  notebooks_plural: 笔记本
+  workflows_plural: 工作流
+  env_vars_plural: 环境变量
+  folders_plural: 文件夹
+  agent_workflows_plural: 智能体工作流
+  rules_plural: 规则
+  rename_button: 重命名
+  untitled: 未命名
+  run_out_of_type: 您当前方案的 %{object_type} 配额已用完。
+  upgrade_banner: 升级方案以获取更多配额。
+  payment_issue: 您的团队存在付款问题。
+  payment_update: 请更新您的账单信息。
+  payment_contact_support: 请联系支持团队解决。
+  payment_contact_admin: 请联系您的团队管理员解决。
+  view_teams_to_join: 查看可加入的团队
+  view_team_to_join: 查看可加入的团队
+  or: 或
+  collaborate_teammates: 与您的 %{count} 位已在使用 Warp 的队友协作。
+  share_object: 分享对象
+  move_to: 移动到 %{name}
+  open_in_finder: 在 Finder 中打开
+  open_in_folder: 在文件夹中打开
+  exported_name: 已导出 %{name}
+  failed_to_export: 导出 %{name} 失败
+  ai_fact: AI 事实
+  mcp_server: MCP 服务器
+  mcp_servers_plural: MCP 服务器
+  autofill: 自动填充
+  loading: 加载中
+  ai_assist_tooltip: 使用 Warp AI 生成标题、描述或参数
+  copied_link_to: 已复制 %{name} 的链接。
+  restricted_access_prefix: 您需要完全访问权限才能管理权限。您当前拥有
+  restricted_access_suffix: 访问权限。
+  team_full_permissions: 团队对象自动授予团队成员完全权限
+  owner_full_permissions: 所有者始终拥有其对象的完全权限
+  unknown: 未知
+  unable_download_qr: 无法下载二维码。
+  qr_downloaded: 二维码已下载。
+  unable_create_qr: 无法为此会话链接创建二维码。
+  already_shared_with: 已与 %{names} 共享
+  invalid_address: 无效地址：%{addresses}
+  live_session_started: 实时会话于 %{date} %{time} 开始
+  close: 关闭
+  save: 保存
+  new_enum: 新建枚举
+  edit_enum: 编辑枚举
+  name: 名称
+  variant: 选项
+  variants: 选项列表
+  new_enum_button: 新建
+  ai_bad_command: 无法解析此命令。请修改后重试。
+  ai_error: 出现问题，请重试。
+  ai_rate_limited: 已超出速率限制，请稍后重试。
+  ai_credits_contact_admin: 您的 AI 额度已用完。请联系团队管理员升级方案。
+  preparing: 准备中…
+  choose_files: 选择文件…
+  learn_file_support: 了解文件支持和格式
+  from_prefix: '来自 '
+  unknown_user: 未知用户
+  unknown_team: 未知团队
+  sort_last_updated: 最近更新
+  sort_last_trashed: 最近删除
+  sort_a_to_z: A 到 Z
+  sort_z_to_a: Z 到 A
+  sort_type: 类型
+  inherited_from: '继承自 '
+  inherited_permission: 继承的权限
+  edit_inherited_permissions: 在父文件夹中编辑继承的权限
+  cannot_edit_inherited: 无法编辑继承的权限
+auth:
+  sign_up: 注册
+  sign_up_for_warp: 注册 Warp
+  sign_in: 登录
+  already_have_account: 已有账户？
+  dont_want_sign_in: 暂时不想登录？
+  skip_for_now: 暂时跳过
+  skip_login_confirm: 确定要跳过登录吗？
+  skip_login_warning: 您可以稍后注册，但部分功能（如 AI）
+  skip_login_logged_in_only: 仅对已登录用户可用。
+  yes_skip_login: 是的，跳过登录
+  welcome: 欢迎使用 Warp！
+  terms_agreement: 继续即表示您同意 Warp 的
+  terms_of_service: 服务条款
+  privacy_settings: 隐私设置
+  sign_in_browser: '请在浏览器中登录
+
+    以继续'
+  browser_not_launched: 如果浏览器未启动，
+  copy_url: 复制链接
+  open_page_manually: 并手动打开页面。
+  paste_token_link: 点击此处粘贴浏览器中的令牌
+  offline_message: 您当前处于离线状态。首次使用 Warp 需要网络连接。
+  learn_more: 了解更多
+  offline_features: Warp 的所有非云端功能均可离线使用。
+  using_warp_offline: 离线使用 Warp
+  dismiss: 关闭
+  done: 完成
+  help_improve: 帮助改进 Warp
+  send_crash_reports: 发送崩溃报告
+  store_ai_cloud: 在云端存储 AI 对话
+  new_login_detected: 检测到新登录
+  delete_personal_data: 删除个人 Warp 云盘对象和偏好设置？
+  export_data: 导出数据
+  export_data_suffix: 以便稍后导入。
+  override_description: 看起来您通过网页浏览器登录了 Warp 账户。如果继续，此匿名会话中的所有个人 Warp 云盘对象和偏好设置将被永久删除。
+  override_confirmation_warning: 此操作无法撤销。
+  cancel: 取消
+  continue_btn: 继续
+  enter_auth_token: 输入认证令牌
+  paste_token_heading: 在下方粘贴认证令牌
+  paste_token_subtitle: 粘贴浏览器中的认证令牌以完成登录。
+  link_sso: 关联 SSO
+  sso_enabled: 您的组织已为您的账户启用 SSO
+  sso_detail: 点击下方按钮将您的 Warp 账户关联到 SSO 提供商。
+  yes_log_out: 是的，退出登录
+  log_out_title: 退出登录？
+  show_running_processes: 显示正在运行的进程
+  require_login_disclaimer: 要使用 Warp 的 AI 功能或与他人协作，请创建账户。
+  drive_limit_disclaimer: 要在 Warp 云盘中创建更多对象，请创建账户。
+  share_requirement_disclaimer: 要进行分享，请创建账户。
+  opt_out_analytics: 如果您想退出分析和 AI 功能，
+  adjust_privacy: 您可以调整您的
+  auth_token_placeholder: 认证令牌
+  browser_auth_token_placeholder: 浏览器认证令牌
+  offline_first_time: 但是，我们要求用户在首次使用 Warp 时保持在线，以启用 Warp 的 AI 和云端功能。
+  offline_cloud_features: 我们向所有用户提供云端功能，因此需要网络连接来计量 AI 使用量、防止滥用，并将云端对象与用户关联。如果您选择未登录使用 Warp，将会为匿名用户账户附加一个唯一标识符以支持这些功能。
+  telemetry_description_detail: 高级功能使用数据有助于 Warp 产品团队确定路线图的优先级。
+  crash_reporting_description_detail: 崩溃报告有助于 Warp 工程团队了解稳定性并改进性能。
+  cloud_storage_enabled_desc: 智能体对话可以与他人共享，并在您登录不同设备时保留。这些数据仅用于产品功能，Warp 不会将其用于分析。
+  cloud_storage_disabled_desc: 智能体对话仅存储在您的本地机器上，注销后将丢失，且无法共享。注意：环境智能体的对话数据仍会存储在云端。
+  get_started_drive: 开始使用 Warp 云盘
+  get_started_ai: 开始使用 AI
+  drive_connect_subtitle: 连接您的账户以跨设备保存和共享笔记本、工作流等。
+  ai_connect_subtitle: 连接您的账户以启用 AI 驱动的规划、编码和自动化。
+  back: 返回
+  disable_drive: 禁用 Warp 云盘
+  disable_ai: 禁用 AI 功能
+  sign_in_browser_continue: 在浏览器中登录以继续
+  and_open: 并手动打开
+  the_page_manually: 该页面。
+  confirm_disable_drive: 确定要禁用 Warp 云盘吗？
+  confirm_disable_ai: 确定要禁用 AI 功能吗？
+  disable_drive_body: Warp 云盘可以让您跨设备保存工作流和知识，并与团队共享。继续操作后，您将无法使用以下功能：
+  disable_ai_body: Warp 搭配 AI 效果更佳。继续操作后，您将无法使用以下功能：
+  enable_drive: 启用 Warp 云盘
+  enable_ai: 启用 AI 功能
+  privacy_opt_out_ai_prefix: 如果您想退出分析和 AI 功能，您可以调整您的
+  privacy_opt_out_prefix: 如果您想退出分析，您可以调整您的
+  troubleshooting_docs: 故障排除文档
+  error_invalid_token_pasted: 输入的认证令牌无效。
+  error_invalid_token: 登录失败。请尝试从认证网页手动复制认证令牌并粘贴到对话框中。
+  error_login_failed: 登录请求失败。
+  error_signup_failed: 注册请求失败。
+  error_invalid_state: 粘贴的重定向 URL 不是来自此应用。请点击下方按钮重试。
+  error_troubleshooting_suffix: 不是第一次遇到？请查看我们的

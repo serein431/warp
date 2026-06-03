@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
 use itertools::Itertools;
+use rust_i18n::t;
 use warpui::{AppContext, Entity};
 
 use crate::ai::agent::conversation::{AIConversation, AIConversationId};
@@ -27,11 +28,11 @@ enum ConversationSection {
 }
 
 impl ConversationSection {
-    fn title(&self) -> &'static str {
+    fn title(&self) -> String {
         match self {
-            ConversationSection::ActivePane => "Active pane conversations",
-            ConversationSection::OtherActive => "Other active conversations",
-            ConversationSection::Past => "Past conversations",
+            ConversationSection::ActivePane => t!("search.active_pane_conversations").to_string(),
+            ConversationSection::OtherActive => t!("search.other_active_conversations").to_string(),
+            ConversationSection::Past => t!("search.past_conversations").to_string(),
         }
     }
 
